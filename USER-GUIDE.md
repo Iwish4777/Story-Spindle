@@ -264,3 +264,12 @@ A few safe checks before changing anything.
 
 - **Good to know:** Never clear site data or uninstall the home-screen app as an early troubleshooting step if you haven't saved a separate backup.
 - **Good to know:** If you need help with a specific tool, search for it in this guide.
+
+
+## Fiction and nonfiction workspaces
+
+Use + beside the project selector, choose Fiction or Nonfiction, then name your book. Existing projects remain fiction; their original data and navigation are retained. Switching projects changes the bottom tabs. Nonfiction adds Book plan, early Chapter outlines, References, Research notes, Permissions, Front & back matter and Review. Writing, goals, strings, word parking lot, mood boards and local backups remain available. The review tool flags incomplete metadata and open research questions; it does not verify facts. Draft front/back matter is included in the nonfiction plain-text manuscript export; references export separately.
+
+### Zotero (optional, no paid service required by Spindle)
+
+Export a collection as CSL JSON from Zotero, then use References → Import Zotero / CSL JSON. Export CSL JSON from Spindle and import into Zotero to generate a final bibliography in your chosen citation style. The working plain-text reference list is not a full citation-style processor. You may also use Import from Zotero online with your numeric Zotero user ID, optional collection key and (for private libraries) an appropriately scoped read-only API key. The key is not persisted by Spindle; it is sent only to Zotero. This is a one-way snapshot import, not automatic sync. Review imported metadata and citations. Local file transfer works offline; online import requires internet and Zotero access. Back up all projects before updating.

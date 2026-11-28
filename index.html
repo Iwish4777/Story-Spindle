@@ -7,7 +7,7 @@
   <meta name="application-name" content="Story Spindle">
   <meta name="apple-mobile-web-app-title" content="Story Spindle">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="description" content="Story Spindle: an AI-free novel planning, writing, mood board and map studio with optional openly licensed image search.">
+  <meta name="description" content="Story Spindle: an AI-free fiction and nonfiction planning, writing, mood board and map studio with optional openly licensed image search.">
   <title>Story Spindle — Weave the threads of your story</title>
   <link rel="icon" type="image/png" href="assets/spindle-mark.PNG?v=20261122-custom">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261122-custom">
@@ -18,7 +18,7 @@
   <div class="app-shell" id="app">
     <div class="main-column">
       <header class="topbar">
-        <div class="topbar-start"><div class="topbar-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/spindle-mark.PNG" alt=""></span><strong>Story Spindle</strong></div><div class="project-switcher"><label class="visually-hidden" for="project-select">Choose a project</label><select id="project-select"></select><button class="icon-btn" data-action="new-project" title="New novel project" aria-label="New novel project">＋</button></div></div>
+        <div class="topbar-start"><div class="topbar-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/spindle-mark.PNG" alt=""></span><strong>Story Spindle</strong></div><div class="project-switcher"><label class="visually-hidden" for="project-select">Choose a project</label><select id="project-select"></select><button class="icon-btn" data-action="new-project" title="New book project" aria-label="New book project">＋</button></div></div>
         <div class="topbar-right"><span id="save-status" class="save-status" role="status">Saved locally</span><button class="help-launch" type="button" data-action="help-open" aria-label="Open Help and User Guide" title="Help & User Guide"><span class="help-launch-symbol" aria-hidden="true">?</span><span class="help-launch-label">Help</span></button><button class="btn btn-secondary btn-small" data-action="export-project">↧ Back up</button></div>
       </header>
       <main id="main-content" tabindex="-1"></main>
@@ -35,6 +35,7 @@
   <script src="spindle-mood.js?v=20261122-visual" defer></script>
   <script src="spindle-maps.js?v=20261122-map-points" defer></script>
   <script src="spindle-help.js?v=20261122-guide" defer></script>
-  <script src="app.js?v=20261122-guide" defer></script>
+  <script src="spindle-nonfiction.js?v=20261128" defer></script>
+  <script src="app.js?v=20261128-nonfiction" defer></script>
 </body>
 </html>
