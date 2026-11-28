@@ -70,5 +70,56 @@ const SpindleRich = (function richModule(){
   root.innerHTML='<div class="print-controls"><button class="btn" data-action="rich-print-now">Print / Save as PDF</button> <button class="btn btn-secondary" data-action="rich-print-close">Close preview</button><p>Choose Save as PDF in the system print dialog. On iPhone, use the print preview sharing options if needed. Footnotes appear at the end of this PDF preview.</p></div><article class="print-manuscript"><h1>'+esc(p.title)+'</h1>'+section('Preface',m.preface)+section('Introduction',m.introduction)+p.chapters.map((c,i)=>'<section class="print-chapter"><h2>'+esc('Chapter '+(i+1)+(c.title?': '+c.title:''))+'</h2>'+forPrint(typeof c.richHtml==='string'?c.richHtml:plainToHtml(c.manuscript))+'</section>').join('')+section('Acknowledgments',m.acknowledgments)+section('Appendices',m.appendix)+section('Glossary / index notes',m.glossary)+section('Author note',m.authorNote)+(references.length?'<h2>References</h2>'+references.map(r=>'<p class="print-reference">'+esc(r)+'</p>').join(''):'')+(notes.length?'<h2>Notes</h2><ol>'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ol>':'')+'</article>';root.hidden=false;document.body.classList.add('spindle-print-open');root.scrollTop=0;
  }
  function closePrint(){const root=document.getElementById('spindle-print-root');if(root){root.hidden=true;root.innerHTML='';}document.body.classList.remove('spindle-print-open');}
- return {clean,text,editor,capture,wire,command,imageFile,renumber,wordContext,printPreview,closePrint,plainToHtml};
+
+ function clipboardContent(html){
+  const tree=parse(html),notes=[];let images=0;
+  function visit(n){if(typeof n==='string')return;
+   const attrs=n.a|| (n.a={}),kind=attrs['data-kind'];const styles=attrs.style?[attrs.style]:[];
+   if(attrs['data-note']){notes.push(attrs['data-note']);n.children=[String(notes.length)];delete attrs['data-note'];delete attrs.contenteditable;styles.push('vertical-align:super');}
+   if(kind==='page-break'){n.children=[];styles.push('page-break-before:always');}
+   if(kind==='figure-caption'||kind==='table-caption')styles.push('font-style:italic','font-size:10pt','margin:6pt 0');
+   delete attrs['data-kind'];
+   if(n.tag==='p'||n.tag==='div')styles.push('margin:0 0 6pt');
+   if(n.tag==='table')styles.push('border-collapse:collapse','width:100%');
+   if(n.tag==='td'||n.tag==='th')styles.push('border:1px solid #999','padding:4pt','vertical-align:top');
+   if(n.tag==='th')styles.push('font-weight:bold');
+   if(n.tag==='blockquote')styles.push('margin-left:36pt','margin-right:36pt');
+   if(n.tag==='img')images++;
+   if(styles.length)attrs.style=styles.join(';');
+   for(const c of n.children)visit(c);
+  }
+  visit(tree);
+  const fragment=serialize(tree)+(notes.length?'<h2>Notes</h2><ol>'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ol>':'');
+  const plain=text(serialize(tree))+(notes.length?'\n\nNotes\n'+notes.map((n,i)=>(i+1)+'. '+n).join('\n'):'');
+  return {fragment,html:'<html><body><!--StartFragment--><div style="font-family:Times New Roman,serif;font-size:12pt;line-height:1.5">'+fragment+'</div><!--EndFragment--></body></html>',plain,notes:notes.length,images};
+ }
+ function copyPreview(payload,toast){
+  const layer=document.getElementById('modal-layer');
+  layer.innerHTML='<div class="modal-layer"><div class="modal" role="dialog" aria-modal="true" aria-label="Copy formatted text"><div class="modal-head"><h2>Copy formatted text</h2><button class="btn btn-ghost" data-action="close-guide" aria-label="Close">×</button></div><p>Your browser did not allow automatic rich clipboard copying. Select the preview below and use your device’s Copy command, then paste into Word using Keep Source Formatting. For best results with images, footnotes and large documents, use Word export.</p><div class="rich-manuscript" id="rich-copy-preview" style="min-height:0;max-height:320px;overflow:auto;user-select:text">'+payload.fragment+'</div><button class="btn btn-secondary" data-action="rich-select-preview">Select preview text</button></div></div>';
+  toast('Automatic formatted copy unavailable. Manual copy preview opened.');
+ }
+ function selectPreview(){const e=document.getElementById('rich-copy-preview');if(!e)return;const r=document.createRange();r.selectNodeContents(e);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);}
+ function copyFormatted(scope,toast){
+  const e=document.getElementById('manuscript-editor');if(!e)return;
+  let h=e.innerHTML;
+  if(scope==='selection'){
+   capture();
+   if(savedEditor!==e||!savedRange||savedRange.collapsed||!e.contains(savedRange.commonAncestorContainer)){toast('Select a passage first, or use Copy chapter.');return;}
+   const box=document.createElement('div');box.appendChild(savedRange.cloneContents());h=box.innerHTML;
+  }
+  const payload=clipboardContent(h);
+  if(!payload.fragment.trim()){toast('No text to copy.');return;}
+  if(payload.html.length>1500000){toast('This passage is large; Export Word is recommended.');copyPreview(payload,toast);return;}
+  const success=()=>toast('Formatted content copied. In Word choose Keep Source Formatting.'+(payload.notes?' Notes copied at the end; use Word export for native footnotes.':''));
+  const fallback=()=>{
+   const handler=ev=>{if(!ev.clipboardData)return;ev.preventDefault();ev.clipboardData.setData('text/html',payload.html);ev.clipboardData.setData('text/plain',payload.plain);};
+   document.addEventListener('copy',handler);
+   let ok=false;try{ok=document.execCommand('copy');}catch(_){}finally{document.removeEventListener('copy',handler);}
+   if(ok)success();else copyPreview(payload,toast);
+  };
+  if(typeof ClipboardItem!=='undefined'&&navigator.clipboard?.write){
+   try{navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([payload.html],{type:'text/html'}),'text/plain':new Blob([payload.plain],{type:'text/plain'})})]).then(success,fallback);}catch(_){fallback();}
+  }else fallback();
+ }
+ return {clean,text,editor,capture,wire,command,imageFile,renumber,wordContext,printPreview,closePrint,plainToHtml,clipboardContent,copyFormatted,selectPreview};
 })();

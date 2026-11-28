@@ -57,7 +57,7 @@ const SpindlePublishing = (function publishingModule(){
  }
  function field(instruction,placeholder){return `<w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> ${x(instruction)} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>${x(placeholder)}</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>`;}
  function build(p,config={}){
-  const style=styles[config.style]?config.style:'book',page=pages[config.page]?config.page:'title',isAPA=style.startsWith('apa'),isMLA=style==='mla',isChicago=style.startsWith('chicago'),academic=style!=='book',author=config.author||'[Author name]',subtitle=config.subtitle||'',title=p.title||'[Book title]',matter=p.nonfiction?.matter||{};
+  const style=styles[config.style]?config.style:'book',page=pages[config.page]||config.page==='chapter-draft'?config.page:'title',isAPA=style.startsWith('apa'),isMLA=style==='mla',isChicago=style.startsWith('chicago'),academic=style!=='book',author=config.author||'[Author name]',subtitle=config.subtitle||'',title=p.title||'[Book title]',matter=p.nonfiction?.matter||{};
   const scientific=scienceStyles.has(style),numbered=['vancouver','ama','csecs','csecn','acs','ieee'].includes(style);
   const refName=scientific?'References':isMLA?'Works Cited':style==='chicago'?'Bibliography':isAPA||style==='chicagoad'?'References':'Bibliography';
   const line=academic?480:360;
@@ -81,7 +81,8 @@ const SpindlePublishing = (function publishingModule(){
    for(const c of existing)if(!used.has(c.id||c)&&(c.manuscript||c.richHtml))out+=section(c.title||'Additional draft section',c.manuscript,false,c);
    out+=section('Acknowledgments',matter.acknowledgments||'[Acknowledge contributors as appropriate.]')+section(...scienceSections.declarations)+refs(true)+section(...scienceSections.figures)+section(...scienceSections.tables)+section(...scienceSections.supplement);return out;}
   let content='';
-  if(page==='paper'){content=researchPaper();}
+  if(page==='chapter-draft'){const c=(p.chapters||[]).find(x=>x.id===config.chapterId);if(!c)throw Error('Chapter not found');content=section(c.title||'Untitled chapter',c.manuscript,false,c);}
+  else if(page==='paper'){content=researchPaper();}
   else if(scienceSections[page]){content=section(...scienceSections[page]);}
   else if(page==='complete'){
    content=titlePage(true);
