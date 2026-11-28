@@ -273,3 +273,10 @@ Use + beside the project selector, choose Fiction or Nonfiction, then name your 
 ### Zotero (optional, no paid service required by Spindle)
 
 Export a collection as CSL JSON from Zotero, then use References → Import Zotero / CSL JSON. Export CSL JSON from Spindle and import into Zotero to generate a final bibliography in your chosen citation style. The working plain-text reference list is not a full citation-style processor. You may also use Import from Zotero online with your numeric Zotero user ID, optional collection key and (for private libraries) an appropriately scoped read-only API key. The key is not persisted by Spindle; it is sent only to Zotero. This is a one-way snapshot import, not automatic sync. Review imported metadata and citations. Local file transfer works offline; online import requires internet and Zotero access. Back up all projects before updating.
+
+
+## Bulk outline import and Word page templates
+
+Both workspaces have a Paste full outline button in Chapter outlines. Paste top-level numbered chapter headings, explicit Chapter headings, or Markdown # / ## headings; indent subordinate numbered lists. Choose a heading mode, preview parsed chapters and any unassigned text, and append only after confirmation. Existing drafts are never replaced. Labels such as Theme:, Outcome:, Evidence:, and Where it Started: populate recognized fields where applicable; original detail is preserved in outline notes or the original imported outline field.
+
+Word templates (also accessible from Project & backup) generates editable .docx documents entirely in the browser: general manuscript, APA 7 student/professional, MLA 9, and Chicago/Turabian notes-bibliography or author-date starting layouts. Choose title/first page, TOC, chapter, reference page, preface, introduction, appendix, copyright, abstract, acknowledgments or complete starter with your current project content. Word can update the TOC after headings are in place. Final publisher-specific layout and citation formatting require review; use Zotero for properly styled citations. No upload or subscription is required.
