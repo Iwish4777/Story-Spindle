@@ -3,8 +3,9 @@
 'use strict';
 let ctx=null,opened=false,selected='getting-started',search='',returnFocus=null;
 const chapters=[
+ {"group":"Getting started","id":"nonfiction","title":"Write a nonfiction book","subtitle":"A separate workspace for memoir, research and other nonfiction.","view":"brief","steps":["Tap + beside the project selector, choose Nonfiction, then name your book.","Use Book plan to set the subject, goals, audience, type, scope and evidence standards.","Use Chapter outlines to plan parts, arguments, examples, opening material and research gaps. Draft in Writing.","Add sources in References. Export a CSL JSON file from Zotero and import it here, or use the optional online read-only import. Export CSL JSON back to Zotero to create a properly styled final bibliography.","Use Research notes to link claims or quotations to sources and chapters. Use Permissions to track consent and privacy, Front & back matter for prefaces and appendices, and Review for outstanding research flags."],"tips":["The bottom tabs change when you switch between fiction and nonfiction projects.","The online Zotero import is a snapshot, not live sync. It does not save API keys. A final bibliography can be formatted in Zotero.","Review is a checklist, not a fact-checker."]},
  {group:"Getting started",id:"getting-started",title:"Start your first novel",subtitle:"You can begin anywhere. No setup or coding needed.",view:"dashboard",steps:[
-  "Open Spindle. Use the project selector at the top to choose a novel, or tap + next to it to start a new one.",
+  "Open Spindle. Use the project selector at the top to choose a book, or tap + next to it and choose Fiction or Nonfiction.",
   "Tap Overview at the bottom to see the banner, word counts, planned chapters, tracked characters and today's progress.",
   "Swipe sideways along the other bottom tabs to explore the planning and creative tools.",
   "Try adding one character, plot point or chapter. Your changes are saved automatically in this browser.",
@@ -144,7 +145,7 @@ const chapters=[
 ];
 const escape=s=>ctx?.esc?ctx.esc(String(s)):String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const groupOrder=[...new Set(chapters.map(t=>t.group))];
-const viewTopic={dashboard:'getting-started',plot:'plot',main:'characters',other:'characters',world:'world',ending:'plot',themes:'plot',chapters:'chapters',writing:'writing',wordbank:'wordbank',strings:'strings',trees:'trees',mood:'mood',maps:'maps',goals:'goals',continuity:'continuity',settings:'backups'};
+const viewTopic={brief:'nonfiction',references:'nonfiction',research:'nonfiction',permissions:'nonfiction',matter:'nonfiction',review:'nonfiction',dashboard:'getting-started',plot:'plot',main:'characters',other:'characters',world:'world',ending:'plot',themes:'plot',chapters:'chapters',writing:'writing',wordbank:'wordbank',strings:'strings',trees:'trees',mood:'mood',maps:'maps',goals:'goals',continuity:'continuity',settings:'backups'};
 const findTopic=id=>chapters.find(t=>t.id===id)||chapters[0];
 function markdown(){
  const out=['# Story Spindle — User Guide','','An AI-free writing and story-planning workspace. This guide explains the tools in plain language.','','**Quick reminder:** Projects autosave in your browser, not in GitHub or the cloud. Back up regularly.',''];
