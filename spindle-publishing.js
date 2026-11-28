@@ -48,7 +48,7 @@ const SpindlePublishing = (function publishingModule(){
  const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
  const prolog='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
  function para(t='',o={}){
-  const pp=[o.style&&`<w:pStyle w:val="${o.style}"/>`,o.align&&`<w:jc w:val="${o.align}"/>`,o.before!=null&&`<w:spacing w:before="${o.before}"${o.line?` w:line="${o.line}" w:lineRule="auto"`:''} w:after="0"/>`,o.page&&'<w:pageBreakBefore/>',o.indent&&'<w:ind w:firstLine="720"/>',o.hanging&&'<w:ind w:left="720" w:hanging="720"/>'].filter(Boolean).join('');
+  const pp=[o.style&&`<w:pStyle w:val="${o.style}"/>`,o.page&&'<w:pageBreakBefore/>',o.before!=null&&`<w:spacing w:before="${o.before}"${o.line?` w:line="${o.line}" w:lineRule="auto"`:''} w:after="0"/>`,o.indent&&'<w:ind w:firstLine="720"/>',o.hanging&&'<w:ind w:left="720" w:hanging="720"/>',o.align&&`<w:jc w:val="${o.align}"/>`].filter(Boolean).join('');
   const rp=[o.bold&&'<w:b/>',o.italic&&'<w:i/>',o.size&&`<w:sz w:val="${o.size}"/>`].filter(Boolean).join('');
   const runs=String(t??'').split('\n').map((v,i)=>(i?'<w:br/>':'')+`<w:t xml:space="preserve">${x(v)}</w:t>`).join('');
   return `<w:p>${pp?`<w:pPr>${pp}</w:pPr>`:''}<w:r>${rp?`<w:rPr>${rp}</w:rPr>`:''}${runs}</w:r></w:p>`;
@@ -61,8 +61,8 @@ const SpindlePublishing = (function publishingModule(){
   const normal=para;
   const head=(t,newPage=false)=>para(t,{style:'Heading1',page:newPage,align:'center',bold:!isMLA});
   const body=t=>String(t||'[Begin writing here.]').split(/\r?\n/).map(v=>para(v,{indent:!!v.trim()})).join('');
-  function titlePage(){
-   if(isMLA)return [author,'[Instructor]','[Course]','[Day Month Year]'].map(t=>para(t)).join('')+para(title,{align:'center'})+ (subtitle?para(subtitle,{align:'center'}):'')+para('[Begin main text here.]',{indent:true});
+  function titlePage(complete=false){
+   if(isMLA)return [author,'[Instructor]','[Course]','[Day Month Year]'].map(t=>para(t)).join('')+para(title,{align:'center'})+ (subtitle?para(subtitle,{align:'center'}):'')+(!complete?para('[Begin main text here.]',{indent:true}):'');
    const top=isAPA?1440:isChicago?3600:2400;
    return para(title,{align:'center',bold:isAPA||!academic,size:academic?24:44,before:top})+(subtitle?para(subtitle,{align:'center',size:academic?24:30}):'')+
     para(author,{align:'center',before:isChicago?2500:480})+(isAPA?para('[Affiliation]',{align:'center'})+(style==='apa'?['[Course number and name]','[Instructor]','[Due date]'].map(v=>para(v,{align:'center'})).join(''):para('Author Note',{align:'center',bold:true,before:1440})+para('[Author note / contact information]',{align:'center'})):isChicago?para('[Course / institution]',{align:'center'})+para('[Date]',{align:'center'}):para('[Publisher / imprint]',{align:'center',before:720}));
@@ -72,12 +72,12 @@ const SpindlePublishing = (function publishingModule(){
   function section(label,text,newPage=false){return head(label,newPage)+body(text);}
   let content='';
   if(page==='complete'){
-   content=titlePage();
+   content=titlePage(true);
    if(!isMLA&&!academic)content+=toc(true);
    if(matter.preface)content+=section('Preface',matter.preface,true);
    if(matter.introduction)content+=section('Introduction',matter.introduction,true);
    const ch=p.chapters||[];
-   if(ch.length){for(const [i,c] of ch.entries())content+=section(`Chapter ${i+1}${c.title?': '+c.title:''}`,c.manuscript,true);}else content+=section('Chapter 1: [Title]','',true);
+   if(ch.length){for(const [i,c] of ch.entries())content+=section(`Chapter ${i+1}${c.title?': '+c.title:''}`,c.manuscript,!(isMLA&&i===0&&!matter.preface&&!matter.introduction));}else content+=section('Chapter 1: [Title]','',!isMLA);
    if(matter.acknowledgments)content+=section('Acknowledgments',matter.acknowledgments,true);
    if(matter.appendix)content+=section('Appendix',matter.appendix,true);
    if(matter.glossary)content+=section('Glossary / index notes',matter.glossary,true);
