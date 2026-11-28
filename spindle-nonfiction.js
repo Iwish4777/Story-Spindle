@@ -23,7 +23,7 @@ const SpindleNonfiction = (function nonfictionModule(){
   const n=ensure(p),{esc,heading,field,itemField,itemSelect,itemHead,addButton,emptyState,options,countWords,hero}=h;
   const section=(title,desc,body,actions='')=>`<section class="page">${heading('Nonfiction studio',title,desc,actions)}${body}</section>`;
   const ff=(arr,path,obj)=>arr.map(([k,l])=>field(l,path+'.'+k,obj[k]||'','','textarea')).join('');
-  const ii=(arr,path,obj)=>arr.map(([k,l])=>itemField(l,path,obj.id,k,obj[k]||'','',/content|notes|details|interpretation|next|limits|majorEvent|theme|outcome|opening|reflection|sections|evidence|researchGaps|closing|extra/.test(k)?'textarea':'text')).join('');
+  const ii=(arr,path,obj)=>arr.map(([k,l])=>itemField(l,path,obj.id,k,obj[k]||'','',/authors|editors|translators|content|notes|details|interpretation|next|limits|majorEvent|theme|outcome|opening|reflection|sections|evidence|researchGaps|closing|extra/.test(k)?'textarea':'text')).join('');
   const collection=(path,items,label,body)=>card(`<div class="card-top"><div><h3>${esc(label)}</h3></div>${addButton(path,'Add '+label.toLowerCase().replace(/s$/,''))}</div>${items.length?items.map((x,i)=>`<div class="item-card">${itemHead(x.title||label+' '+(i+1),path,x.id,i+1)}<div class="stack">${body(x)}</div></div>`).join(''):emptyState('Nothing added yet','Create an entry whenever you are ready.')}`);
   const chapterPairs=[['','Not assigned'],...p.chapters.map((c,i)=>[c.id,`${i+1}. ${c.title||'Untitled'}`])];
   const refPairs=[['','Not assigned'],...n.references.map(r=>[r.id,r.title||'Untitled source'])];
