@@ -31,7 +31,7 @@ const SpindleRich = (function richModule(){
  const TOOLBAR_PREF='spindle.ui.formatting-collapsed.v1';
  let toolbarCollapsed=false;try{toolbarCollapsed=localStorage.getItem(TOOLBAR_PREF)==='1';}catch(_){}
  function toolbarToggle(){const panel=document.getElementById('formatting-tools'),toggle=document.getElementById('formatting-toggle'),label=document.getElementById('formatting-toggle-label'),hint=document.getElementById('formatting-hint');if(!panel||!toggle||!label)return;capture();toolbarCollapsed=!toolbarCollapsed;panel.hidden=toolbarCollapsed;if(hint)hint.hidden=toolbarCollapsed;toggle.setAttribute('aria-expanded',String(!toolbarCollapsed));label.textContent=toolbarCollapsed?'Show formatting tools':'Hide formatting tools';try{localStorage.setItem(TOOLBAR_PREF,toolbarCollapsed?'1':'0');}catch(_){}}
- function editor(c,kind='chapter',extraTools=''){return `<div class="formatting-dock"><button id="formatting-toggle" type="button" class="formatting-toggle" data-action="rich-toolbar-toggle" aria-expanded="${!toolbarCollapsed}" aria-controls="formatting-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span id="formatting-toggle-label">${toolbarCollapsed?'Show formatting tools':'Hide formatting tools'}</span></button><div id="formatting-tools" class="research-toolbar" role="toolbar" aria-label="Manuscript formatting" ${toolbarCollapsed?'hidden':''}>${[['bold','B','Bold'],['italic','𝑰','Italic'],['underline','U','Underline'],['strikeThrough','S̶','Strikethrough'],['subscript','x₂','Subscript'],['superscript','x²','Superscript'],['heading','H2','Section heading'],['paragraph','¶','Normal paragraph'],['insertUnorderedList','• List','Bulleted list'],['insertOrderedList','1. List','Numbered list'],['justifyLeft','☰','Align left'],['justifyCenter','≡','Center'],['justifyRight','☰→','Align right'],['blockquote','❝','Block quotation'],['footnote','¹ Note','Insert footnote'],['figure','Figure caption','Insert figure caption'],['tablecaption','Table caption','Insert table caption'],['image','＋ Image','Insert PNG or JPEG'],['table','▦ Table','Insert editable table'],['symbol','Ω Symbol','Insert scientific symbol'],['cite','[Cite]','Insert citation text'],['pagebreak','Page break','Insert page break'],['removeFormat','Clear','Clear formatting'],['undo','↶','Undo'],['redo','↷','Redo']].map(([cmd,label,title])=>`<button type="button" class="btn btn-secondary btn-small" data-action="rich-command" data-cmd="${cmd}" title="${title}" aria-label="${title}">${label}</button>`).join('')}</div>${extraTools?'<div class="placement-tools" role="group" aria-label="Passage placement">'+extraTools+'</div>':''}</div><p id="formatting-hint" class="small muted" ${toolbarCollapsed?'hidden':''}>Select text to format it. Double-click a footnote marker to edit its note. Images are stored locally; use small files and back up regularly.</p><div id="manuscript-editor" class="rich-manuscript" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${kind==='passage'?'Passage draft':'Chapter manuscript'}" data-editor-kind="${kind}" data-chapter="${esc(c.id)}" spellcheck="true">${typeof c.richHtml==='string'?clean(c.richHtml):plainToHtml(c.manuscript)}</div><input id="rich-image-file" type="file" accept="image/png,image/jpeg" hidden><div id="rich-note-list" class="rich-note-list"></div>`;
+ function editor(c,kind='chapter',extraTools=''){return `<div class="formatting-dock"><button id="formatting-toggle" type="button" class="formatting-toggle" data-action="rich-toolbar-toggle" aria-expanded="${!toolbarCollapsed}" aria-controls="formatting-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span id="formatting-toggle-label">${toolbarCollapsed?'Show formatting tools':'Hide formatting tools'}</span></button><div id="formatting-tools" class="research-toolbar" role="toolbar" aria-label="Manuscript formatting" ${toolbarCollapsed?'hidden':''}>${[['bold','B','Bold'],['italic','𝑰','Italic'],['underline','U','Underline'],['strikeThrough','S̶','Strikethrough'],['subscript','x₂','Subscript'],['superscript','x²','Superscript'],['heading','H2','Section heading'],['paragraph','¶','Normal paragraph'],['insertUnorderedList','• List','Bulleted list'],['insertOrderedList','1. List','Numbered list'],['justifyLeft','☰','Align left'],['justifyCenter','≡','Center'],['justifyRight','☰→','Align right'],['blockquote','❝','Block quotation'],['footnote','¹ Note','Insert footnote'],['figure','Figure caption','Insert figure caption'],['tablecaption','Table caption','Insert table caption'],['image','＋ Image','Insert PNG or JPEG'],['localfile','＋ File','Insert local file (Word, text or image)'],['table','▦ Table','Insert editable table'],['symbol','Ω Symbol','Insert scientific symbol'],['cite','[Cite]','Insert citation text'],['pagebreak','Page break','Insert page break'],['removeFormat','Clear','Clear formatting'],['undo','↶','Undo'],['redo','↷','Redo']].map(([cmd,label,title])=>`<button type="button" class="btn btn-secondary btn-small" data-action="rich-command" data-cmd="${cmd}" title="${title}" aria-label="${title}">${label}</button>`).join('')}</div>${extraTools?'<div class="placement-tools" role="group" aria-label="Passage placement">'+extraTools+'</div>':''}</div><p id="formatting-hint" class="small muted" ${toolbarCollapsed?'hidden':''}>Select text to format it. Double-click a footnote marker to edit its note. Images are stored locally; use small files and back up regularly.</p><div id="manuscript-editor" class="rich-manuscript" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${kind==='passage'?'Passage draft':'Chapter manuscript'}" data-editor-kind="${kind}" data-chapter="${esc(c.id)}" spellcheck="true">${typeof c.richHtml==='string'?clean(c.richHtml):plainToHtml(c.manuscript)}</div><input id="rich-image-file" type="file" accept="image/png,image/jpeg" hidden><input id="rich-local-file" type="file" accept=".docx,.txt,.md,.markdown,.csv,.png,.jpg,.jpeg,text/plain,text/markdown,text/csv,image/png,image/jpeg,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><div id="rich-note-list" class="rich-note-list"></div>`;
  }
  let savedRange=null,savedEditor=null;
  function capture(){const e=document.getElementById('manuscript-editor'),s=window.getSelection?.();if(e&&s?.rangeCount&&e.contains(s.anchorNode)&&e.contains(s.focusNode)){savedRange=s.getRangeAt(0).cloneRange();savedEditor=e;}}
@@ -54,6 +54,7 @@ const SpindleRich = (function richModule(){
  }
  function command(cmd,p,toast){
   const e=document.getElementById('manuscript-editor');if(!e)return;restore(e);
+  if(cmd==='localfile'){chooseLocalFile(e,toast);return;}
   if(cmd==='image'){capture();document.getElementById('rich-image-file').click();return;}
   if(cmd==='footnote'){capture();const note=prompt('Footnote text:');if(note?.trim())insert(e,'<sup data-note="'+esc(note.trim())+'" contenteditable="false">1</sup>');return;}
   if(cmd==='figure'||cmd==='tablecaption'){capture();const label=cmd==='figure'?'Figure':'Table',kind=cmd==='figure'?'figure-caption':'table-caption';const count=p.chapters.reduce((s,c)=>s+(String(c.richHtml||'').match(new RegExp('data-kind="'+kind+'"','g'))||[]).length,0);const n=prompt(label+' caption:',label+' '+(count+1)+'. ');if(n?.trim())insert(e,'<p data-kind="'+kind+'">'+esc(n)+'</p><p><br></p>');return;}
@@ -63,6 +64,83 @@ const SpindleRich = (function richModule(){
   if(cmd==='pagebreak'){insert(e,'<p data-kind="page-break">[Page break]</p><p><br></p>');return;}
   if(['heading','paragraph','blockquote'].includes(cmd))document.execCommand('formatBlock',false,cmd==='heading'?'h2':cmd==='paragraph'?'p':'blockquote');else document.execCommand(cmd,false,null);sync(e);
  }
+
+ // Read only the main Word document XML from a bounded ZIP archive; never run imported content.
+ async function wordFileText(file){
+  const limit=4*1024*1024,bytes=new Uint8Array(await file.arrayBuffer()),v=new DataView(bytes.buffer);
+  let end=-1;
+  for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){if(v.getUint32(i,true)===0x06054b50&&i+22+v.getUint16(i+20,true)===bytes.length){end=i;break;}}
+  if(end<0||v.getUint16(end+4,true)||v.getUint16(end+6,true))throw Error('Invalid or unsupported Word document.');
+  const entries=v.getUint16(end+10,true),centralSize=v.getUint32(end+12,true);let at=v.getUint32(end+16,true);
+  const centralEnd=at+centralSize;
+  if(centralEnd>end||entries>10000)throw Error('Invalid Word archive.');
+  for(let i=0;i<entries;i++){
+   if(at+46>centralEnd||v.getUint32(at,true)!==0x02014b50)throw Error('Invalid Word archive.');
+   const flags=v.getUint16(at+8,true),method=v.getUint16(at+10,true),packed=v.getUint32(at+20,true),size=v.getUint32(at+24,true),n=v.getUint16(at+28,true),x=v.getUint16(at+30,true),c=v.getUint16(at+32,true),offset=v.getUint32(at+42,true);
+   if(at+46+n+x+c>centralEnd)throw Error('Invalid Word archive.');
+   const name=new TextDecoder().decode(bytes.subarray(at+46,at+46+n));at+=46+n+x+c;
+   if(name!=='word/document.xml')continue;
+   if((flags&1)||size>limit||offset+30>bytes.length||v.getUint32(offset,true)!==0x04034b50)throw Error('Word document is protected, invalid or too large.');
+   const start=offset+30+v.getUint16(offset+26,true)+v.getUint16(offset+28,true);
+   if(start+packed>bytes.length)throw Error('Invalid Word archive.');
+   let xmlBytes;
+   if(method===0){if(packed!==size)throw Error('Invalid Word archive.');xmlBytes=bytes.subarray(start,start+packed);}
+   else if(method===8){
+    let stream;try{stream=new Blob([bytes.subarray(start,start+packed)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));}catch(_){throw Error('This browser cannot unpack Word files. Save as .txt and try again.');}
+    const reader=stream.getReader(),parts=[];let total=0;
+    try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>limit||total>size){await reader.cancel();throw Error('Word document is too large or invalid.');}parts.push(value);}}finally{reader.releaseLock();}
+    if(total!==size)throw Error('Invalid Word archive.');
+    xmlBytes=new Uint8Array(total);let pos=0;for(const part of parts){xmlBytes.set(part,pos);pos+=part.byteLength;}
+   }else throw Error('Unsupported Word compression.');
+   const xml=new TextDecoder().decode(xmlBytes);
+   if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('Unsupported Word document XML.');
+   const doc=new DOMParser().parseFromString(xml,'application/xml');
+   if(doc.getElementsByTagName('parsererror').length)throw Error('Invalid Word document XML.');
+   const ns=doc.documentElement.namespaceURI;
+   if(!['http://schemas.openxmlformats.org/wordprocessingml/2006/main','http://purl.oclc.org/ooxml/wordprocessingml/main'].includes(ns))throw Error('Invalid Word document.');
+   const body=doc.getElementsByTagNameNS(ns,'body')[0];if(!body)throw Error('Word document has no text.');
+   return Array.from(body.getElementsByTagNameNS(ns,'p')).map(p=>Array.from(p.getElementsByTagNameNS(ns,'*')).filter(n=>['t','tab','br','cr'].includes(n.localName)).map(n=>n.localName==='t'?n.textContent:n.localName==='tab'?'\t':'\n').join('')).join('\n');
+  }
+  throw Error('Word document text not found.');
+ }
+ function chooseLocalFile(e,toast){
+  const picker=document.getElementById('rich-local-file');if(!picker)return;
+  capture();const selection=window.getSelection();
+  const range=selection?.rangeCount&&e.contains(selection.anchorNode)&&e.contains(selection.focusNode)?selection.getRangeAt(0).cloneRange():null;
+  if(!range){toast('Place your cursor in the manuscript first.');return;}
+  if(!range.collapsed){toast('Place a single cursor so existing text is not replaced.');return;}
+  const before=e.innerHTML;
+  const place=html=>{
+   if(document.getElementById('manuscript-editor')!==e||e.innerHTML!==before||!e.contains(range.startContainer)||!e.contains(range.endContainer)){toast('The draft changed. Choose your insertion point and file again.');return;}
+   e.focus();const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);capture();insert(e,html);
+   if(e.innerHTML===before)toast('The browser could not insert the file at that location.');
+  };
+  picker.value='';
+  picker.onchange=async()=>{
+   const file=picker.files?.[0];picker.value='';if(!file)return;
+   try{
+    if(/\.(png|jpe?g)$/i.test(file.name)||['image/png','image/jpeg'].includes(file.type)){
+     if(file.size>1500000)throw Error('Choose an image under 1.5 MB.');
+     const mime=/\.png$/i.test(file.name)||file.type==='image/png'?'image/png':'image/jpeg';
+     const src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(Error('Image could not be read.'));reader.onload=()=>resolve(String(reader.result));reader.readAsDataURL(new Blob([file],{type:mime}));});
+     if(!imagePattern.test(src))throw Error('Choose a PNG or JPEG image.');
+     const im=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(Error('Image could not be decoded.'));image.src=src;});
+     const w=Math.min(600,im.naturalWidth),h=Math.max(1,Math.round(im.naturalHeight*w/im.naturalWidth));if(!w)throw Error('Invalid image.');
+     place('<p><img src="'+src+'" alt="'+esc(file.name)+'" width="'+w+'" height="'+h+'"></p><p><br></p>');return;
+    }
+    let value;
+    if(/\.docx$/i.test(file.name)){if(file.size>10*1024*1024)throw Error('Choose a Word file under 10 MB.');value=await wordFileText(file);}
+    else if(/\.(txt|md|markdown|csv)$/i.test(file.name)){if(file.size>512*1024)throw Error('Choose a text file under 512 KB.');value=await file.text();}
+    else throw Error('Choose a Word (.docx), text, Markdown, CSV, PNG or JPEG file. PDF files are not supported.');
+    value=value.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+    if(!value.trim())throw Error('This file has no text to insert.');
+    if(value.includes('\u0000')||value.length>200000)throw Error('Choose a smaller UTF-8 text document (up to 200,000 characters).');
+    place(plainToHtml(value));
+   }catch(error){toast(error?.message||'The file could not be imported.');}
+  };
+  picker.click();
+ }
+
  function imageFile(file,toast){const e=document.getElementById('manuscript-editor');if(!file||!e)return;if(!['image/png','image/jpeg'].includes(file.type)||file.size>1500000){toast('Choose a PNG or JPEG under 1.5 MB.');return;}const reader=new FileReader();reader.onerror=()=>toast('Image could not be read.');reader.onload=()=>{const src=String(reader.result);if(!imagePattern.test(src))return;const im=new Image();im.onload=()=>{if(document.getElementById('manuscript-editor')!==e){toast('Chapter changed; image not inserted.');return;}const alt=prompt('Image description / alt text (optional):','');if(alt===null)return;const w=Math.min(600,im.naturalWidth),h=Math.max(1,Math.round(im.naturalHeight*w/im.naturalWidth));insert(e,'<p><img src="'+src+'" alt="'+esc(alt)+'" width="'+w+'" height="'+h+'"></p><p><br></p>');};im.onerror=()=>toast('Image could not be decoded.');im.src=src;};reader.readAsDataURL(file);}
  function wire(){const e=document.getElementById('manuscript-editor');if(!e||!e.classList.contains('rich-manuscript'))return;savedRange=null;savedEditor=null;renumber(e);e.addEventListener('paste',event=>{event.preventDefault();const t=event.clipboardData?.getData('text/plain')||'';document.execCommand('insertText',false,t);sync(e);});e.addEventListener('drop',event=>event.preventDefault());e.addEventListener('dblclick',event=>{const n=event.target.closest('sup[data-note]');if(!n)return;const text=prompt('Edit footnote:',n.getAttribute('data-note'));if(text===null)return;if(text.trim())n.setAttribute('data-note',text);else n.remove();renumber(e);sync(e);});e.addEventListener('keyup',capture);e.addEventListener('mouseup',capture);e.addEventListener('touchend',capture);}
  function text(html){const block=new Set(['p','div','h1','h2','h3','blockquote','li','tr','table','ul','ol','hr']);function walk(n){if(typeof n==='string')return n;if(n.tag==='br')return '\n';if(n.tag==='img'||n.a?.['data-note']||n.a?.['data-kind']==='page-break')return '';return n.children.map(walk).join('')+(block.has(n.tag)?'\n':n.tag==='td'||n.tag==='th'?'\t':'');}return walk(parse(html)).replace(/\n{3,}/g,'\n\n').trimEnd();}
