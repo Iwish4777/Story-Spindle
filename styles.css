@@ -505,3 +505,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .modal-layer{z-index:100}.toast{z-index:105;bottom:calc(var(--dock-reserved-height) + 12px)}
 @media(max-width:720px){.dock-controls{padding:2px 8px;gap:4px}.dock-kicker{display:none}.dock-control{min-height:40px;min-width:38px}.dock-tab-row{padding:3px 4px 2px;gap:2px}.bottom-tabs .nav-btn{min-width:77px;max-width:100px;min-height:58px;font-size:10px}.bottom-home .nav-btn{min-width:70px}.bottom-scroll{padding-right:3px;padding-left:3px}.dock-current strong{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.bottom-tabs *{scroll-behavior:auto!important}}
+
+/* Stationary dock: lock document scrolling, give the workspace its own vertical scroller.
+   The stable viewport unit avoids moving the dock with Safari toolbar transitions. */
+@media screen{
+ html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none;scroll-behavior:auto}
+ body{position:fixed;inset:0;margin:0}
+ .app-shell{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;width:100%;height:100%;height:100svh;min-height:0;max-height:100%;padding:0;overflow:hidden;overscroll-behavior:none}
+ .app-shell>.main-column{display:flex;flex-direction:column;width:100%;min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto;scroll-padding-bottom:16px}
+ .main-column>.topbar,.main-column>#update-banner,.main-column>#main-content,.main-column>.footer{flex:0 0 auto;min-width:0}
+ .main-column>#main-content{flex:1 0 auto}
+ .app-shell>.bottom-tabs{position:relative;inset:auto;grid-row:2;width:100%;min-width:0;min-height:0;flex-shrink:0;align-self:end;overscroll-behavior:none}
+ .bottom-scroll{overscroll-behavior-x:contain;overscroll-behavior-y:none}
+}
+@media print{html,body{position:static!important;inset:auto!important;overflow:visible!important;height:auto!important;max-height:none!important}.app-shell{position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;display:block!important;padding:0!important}.app-shell>.main-column{overflow:visible!important;height:auto!important}.bottom-tabs{display:none!important}}

@@ -345,3 +345,8 @@ Project & backup → App updates displays the running version and release date, 
 ### Fixed, collapsible navigation dock
 
 The bottom navigation remains fixed while the workspace scrolls. Swipe horizontally across the tabs (native touch scrolling, no snapping), scroll with a mouse/trackpad, or use the left/right arrows. Overview remains pinned. The current workspace name is shown above the tabs. Minimize hides the tab row; Expand restores it. The collapsed preference is saved independently of your manuscript. The app measures the dock height to keep content accessible above it, including the safe area on mobile. Full-screen print/map overlays and dialogs remain above navigation.
+
+
+### Stationary navigation layout
+
+The app uses a stable-height, non-scrolling shell with a dedicated vertical workspace scroller above the bottom dock. The dock is its own grid row rather than a fixed overlay on a scrolling document; scrolling or overscrolling the manuscript does not intentionally change its position. Navigation and outline scroll restoration now target the workspace, while horizontal tab scrolling and minimize/expand remain unchanged. The on-screen keyboard, zoom, orientation changes, and OS viewport behavior can still affect what is visible. Print/PDF retains a separate printable layout. No project data or storage schema changes.

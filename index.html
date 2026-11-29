@@ -12,11 +12,11 @@
   <link rel="icon" type="image/png" href="assets/spindle-mark.PNG?v=20261122-custom">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261122-custom">
   <link rel="manifest" href="manifest.webmanifest?v=20261122-custom">
-  <link rel="stylesheet" href="styles.css?v=20261129-navigation-dock">
+  <link rel="stylesheet" href="styles.css?v=20261129-stationary-dock">
 </head>
 <body>
   <div class="app-shell" id="app">
-    <div class="main-column">
+    <div class="main-column" id="workspace-scroll">
       <header class="topbar">
         <div class="topbar-start"><div class="topbar-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/spindle-mark.PNG" alt=""></span><strong>Story Spindle</strong></div><div class="project-switcher"><label class="visually-hidden" for="project-select">Choose a project</label><select id="project-select"></select><button class="icon-btn" data-action="new-project" title="New book project" aria-label="New book project">＋</button></div></div>
         <div class="topbar-right"><span id="save-status" class="save-status" role="status">Saved locally</span><button class="help-launch" type="button" data-action="help-open" aria-label="Open Help and User Guide" title="Help & User Guide"><span class="help-launch-symbol" aria-hidden="true">?</span><span class="help-launch-label">Help</span></button><button class="btn btn-secondary btn-small" data-action="export-project">↧ Back up</button></div>
@@ -46,6 +46,6 @@
   <script src="spindle-passages.js?v=20261129-ordered-sections" defer></script>
   <script src="spindle-outline.js?v=20261129-outline-fields" defer></script>
   <script src="spindle-updates.js?v=20261129" defer></script>
-  <script src="app.js?v=20261129-navigation-dock" defer></script>
+  <script src="app.js?v=20261129-stationary-dock" defer></script>
 </body>
 </html>

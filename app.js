@@ -233,7 +233,11 @@ function chapterAddControls(p){return '<div class="chapter-add-controls"><h3>Add
 function outlineFieldWrap(p,c,key,content){if(!Object.hasOwn(SpindleSections.fields(p),key))return content;if(SpindleSections.hidden(c,key))return '';const label=SpindleSections.fields(p)[key];return '<div class="outline-optional-field"><button type="button" class="outline-field-delete" data-action="outline-field-remove" data-id="'+esc(c.id)+'" data-key="'+esc(key)+'" aria-label="Remove '+esc(label)+' field" title="Remove '+esc(label)+' field">×</button>'+content+'</div>';}
 function outlineField(p,c,label,key,value,placeholder='',kind='text',hint=''){return outlineFieldWrap(p,c,key,itemField(label,'chapters',c.id,key,value,placeholder,kind,hint));}
 function outlineRestore(p,c){const keys=SpindleSections.removed(c).filter(k=>Object.hasOwn(SpindleSections.fields(p),k));return keys.length?'<details class="outline-restore"><summary>Restore removed fields ('+keys.length+')</summary><div class="inline-actions">'+keys.map(k=>'<button type="button" class="btn btn-secondary btn-small" data-action="outline-field-restore" data-id="'+esc(c.id)+'" data-key="'+esc(k)+'">＋ '+esc(SpindleSections.fields(p)[k])+'</button>').join('')+'</div></details>':'';}
-function rerenderOutlineEntry(id){const old=Array.from(document.querySelectorAll('[data-list="chapters"][data-key="title"]')).find(x=>x.dataset.id===id)?.closest('.item-card');const offset=old?.getBoundingClientRect().top;render();if(offset!==undefined){const current=Array.from(document.querySelectorAll('[data-list="chapters"][data-key="title"]')).find(x=>x.dataset.id===id)?.closest('.item-card');if(current)window.scrollBy(0,current.getBoundingClientRect().top-offset);}}
+/* Scroll only the workspace; the dock is a separate, non-scrolling grid row. */
+function workspaceScroller(){return document.getElementById('workspace-scroll');}
+function scrollWorkspaceTop(){const el=workspaceScroller();if(el)el.scrollTo({top:0,behavior:'instant'});}
+function scrollWorkspaceBy(delta){const el=workspaceScroller();if(el)el.scrollTop+=delta;}
+function rerenderOutlineEntry(id){const old=Array.from(document.querySelectorAll('[data-list="chapters"][data-key="title"]')).find(x=>x.dataset.id===id)?.closest('.item-card');const offset=old?.getBoundingClientRect().top;render();if(offset!==undefined){const current=Array.from(document.querySelectorAll('[data-list="chapters"][data-key="title"]')).find(x=>x.dataset.id===id)?.closest('.item-card');if(current)scrollWorkspaceBy(current.getBoundingClientRect().top-offset);}}
 
 function chapterPage(p){return `<section class="page">${heading('Scene by scene','Chapter outlines','Plan each chapter and connect it to characters, revelations, and story chronology.',guideButton('chapters')+'<button class="btn btn-secondary" data-action="outline-import">Paste full outline</button>')}
  <div class="card"><div class="card-top"><div><h3>Chapters</h3><p>Reorder chapters with the arrows. The linked manuscript follows its chapter.</p></div></div>${chapterAddControls(p)}${chapterPlacementBanner(p)}
@@ -369,7 +373,7 @@ function normalizeProject(raw){
  return p;
 }
 async function importFile(file){if(!file)return;try{if(file.size>30*1024*1024)throw new Error('Backup exceeds 30 MB.');const parsed=JSON.parse(await file.text());const raws=parsed.project?[parsed.project]:(Array.isArray(parsed.projects)?parsed.projects:[]);if(!raws.length)throw new Error('No project was found in that file.');const imported=raws.map(normalizeProject);SpindleProgress.pauseForProjectChange(project());SpindleTrees.reset();SpindleMood.reset();SpindleMaps.reset();store.projects.push(...imported);store.activeId=imported[0].id;activeView='dashboard';continuityResults=null;selectedChapterId=null;save();render();toast(imported.length===1?`Imported “${imported[0].title}”.`:`Imported ${imported.length} novels.`);}catch(err){toast('Import failed: '+err.message);}finally{document.getElementById('import-input').value='';}}
-function changeProject(id){if(!store.projects.some(p=>p.id===id))return;SpindleProgress.pauseForProjectChange(project());SpindleTrees.reset();SpindleMood.reset();SpindleMaps.reset();store.activeId=id;activeView='dashboard';selectedChapterId=null;continuityResults=null;save();render();window.scrollTo({top:0});}
+function changeProject(id){if(!store.projects.some(p=>p.id===id))return;SpindleProgress.pauseForProjectChange(project());SpindleTrees.reset();SpindleMood.reset();SpindleMaps.reset();store.activeId=id;activeView='dashboard';selectedChapterId=null;continuityResults=null;save();render();scrollWorkspaceTop();}
 function runScan(chapterId=null){continuityResults=scan(project());if(chapterId){continuityResults=continuityResults.filter(x=>x.chapterId===chapterId);}activeView='continuity';render();document.getElementById('scan-results')?.scrollIntoView({behavior:'smooth',block:'start'});}
 function action(a,elem){const p=project();if(SpindleHelp.onAction(a,elem))return;if(SpindleMood.onAction(a,elem,p))return;if(SpindleMaps.onAction(a,elem,p))return;if(SpindleTrees.onAction(a,elem,p))return;if(SpindleProgress.handleAction(a,elem,p))return;if(SpindleFeatures.handleAction(a,elem,p,{save,render,toast,makeId}))return;switch(a){
  case 'passage-add':{const s=SpindlePassages.blank(makeId());SpindlePassages.ensure(p).push(s);SpindlePassages.choose(p,s.id);activeView='passages';save();render();break;}
@@ -394,7 +398,7 @@ function action(a,elem){const p=project();if(SpindleHelp.onAction(a,elem))return
  case 'pub-download':{const val=id=>document.getElementById(id)?.value||'';const cfg={style:val('pub-style'),page:val('pub-page'),author:val('pub-author'),subtitle:val('pub-subtitle'),refs:val('pub-refs')};try{const bytes=SpindlePublishing.build(p,cfg);download(slug(p.title)+'-'+cfg.style+'-'+cfg.page+'.docx',bytes,'application/vnd.openxmlformats-officedocument.wordprocessingml.document');toast('Word document downloaded.');}catch(e){toast('Template generation failed: '+e.message);}break;}
  case 'dock-toggle':toggleDock();break;
  case 'dock-scroll':scrollDock(Number(elem.dataset.dir)<0?-1:1);break;
- case 'nav':activeView=elem.dataset.view;continuityResults=null;render();window.scrollTo({top:0});break;
+ case 'nav':activeView=elem.dataset.view;continuityResults=null;render();scrollWorkspaceTop();break;
  case 'outline-field-remove':{if(activeView!=='chapters')break;const c=p.chapters.find(x=>x.id===elem.dataset.id),key=elem.dataset.key;if(!c||!Object.hasOwn(SpindleSections.fields(p),key))break;const label=SpindleSections.fields(p)[key];if(SpindleSections.hasValue(c,key)&&!confirm('Remove the '+label+' field and delete its contents from this section? You can restore the empty field later. Your manuscript will not be changed.'))break;if(SpindleSections.removeField(p,c,key)){continuityResults=null;save();rerenderOutlineEntry(c.id);}break;}
  case 'outline-field-restore':{if(activeView!=='chapters')break;const c=p.chapters.find(x=>x.id===elem.dataset.id);if(c&&SpindleSections.restoreField(p,c,elem.dataset.key)){save();rerenderOutlineEntry(c.id);}break;}
  case 'chapter-quick-type':{const select=document.getElementById('outline-section-type');if(select&&SpindleSections.types.includes(elem.dataset.kind)){select.value=elem.dataset.kind;select.focus();}break;}
@@ -407,7 +411,7 @@ function action(a,elem){const p=project();if(SpindleHelp.onAction(a,elem))return
  case 'guide':modalGuide(elem.dataset.guide);break;
  case 'close-guide':closeModal();break;
  case 'select-chapter':selectedChapterId=elem.dataset.id;render();break;
- case 'write-chapter':selectedChapterId=elem.dataset.id;activeView='writing';render();window.scrollTo({top:0});break;
+ case 'write-chapter':selectedChapterId=elem.dataset.id;activeView='writing';render();scrollWorkspaceTop();break;
  case 'add-and-write':{const c=newItem('chapters');p.chapters.push(c);selectedChapterId=c.id;activeView='writing';save();render();document.getElementById('manuscript-editor')?.focus();break;}
  case 'scan':runScan();break;
  case 'continuity-for-chapter':runScan(elem.dataset.id);break;
@@ -446,10 +450,10 @@ document.addEventListener('change',e=>{const target=e.target;if(SpindleMood.onCh
  });
 document.addEventListener('keydown',e=>{if(SpindleHelp.onKeydown(e))return;if(SpindleMood.onKeydown(e))return;if(SpindleMaps.onKeydown(e))return;if(SpindleTrees.onKeydown(e))return;if(e.key==='Escape')closeModal();});
 SpindleProgress.configure({project,projects:()=>store.projects,save,render,toast,makeId,countWords});
-SpindleTrees.configure({save,render,toast,makeId,navigate:(view)=>{activeView=view;render();window.scrollTo({top:0});}});
+SpindleTrees.configure({save,render,toast,makeId,navigate:(view)=>{activeView=view;render();scrollWorkspaceTop();}});
 SpindleMood.configure({project,save,render,toast,makeId,esc});
 SpindleMaps.configure({project,save,render,toast,makeId,esc});
-SpindleHelp.configure({currentView:()=>activeView,esc,navigate:view=>{if(!SpindleNonfiction.nav(NAV,project()).some(([id])=>id===view))return;activeView=view;render();window.scrollTo({top:0});}});
+SpindleHelp.configure({currentView:()=>activeView,esc,navigate:view=>{if(!SpindleNonfiction.nav(NAV,project()).some(([id])=>id===view))return;activeView=view;render();scrollWorkspaceTop();}});
 document.addEventListener('pointerdown',e=>{if(SpindleMood.onPointerDown(e))return;SpindleMaps.onPointerDown(e);});
 document.addEventListener('pointermove',e=>{if(SpindleMood.onPointerMove(e))return;SpindleMaps.onPointerMove(e);});
 document.addEventListener('pointerup',e=>{if(SpindleMood.onPointerUp(e))return;SpindleMaps.onPointerUp(e);});
