@@ -61,7 +61,7 @@ const SpindleOutline = (function moduleFn(){
    if(possible.length>1){chapterOps.push({row,status:'ambiguous'});continue;}
    const c=possible[0];if(!c){chapterOps.push({row,status:'add'});continue;}
    const next=SpindlePublishing.applyOutline(row,{},p.bookType==='nonfiction'),updates={},conflicts=[];
-   for(const [key,value] of Object.entries(next)){if(!String(value||'').trim()||key==='title')continue;if(!String(c[key]||'').trim())updates[key]=value;else if(norm(c[key])!==norm(value))conflicts.push(key);}
+   for(const [key,value] of Object.entries(next)){if(!String(value||'').trim()||key==='title'||SpindleSections.hidden(c,key))continue;if(!String(c[key]||'').trim())updates[key]=value;else if(norm(c[key])!==norm(value))conflicts.push(key);}
    chapterOps.push({row,status:Object.keys(updates).length?'fill':'keep',id:c.id,updates,conflicts});
   }
   return {fieldOps,chapterOps};

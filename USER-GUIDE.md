@@ -330,3 +330,8 @@ Add chapter / section in Chapter outlines now offers numbered chapters plus pref
 
 
 The Add to your manuscript panel is now directly visible at the top of Chapter outlines in both project types. Select a section type from the dropdown (or the Preface, Introduction, Reflection, Conclusion shortcuts), then choose its placement. The Writing editor uses the same ordered section list.
+
+
+### Customize individual outline fields
+
+Each chapter or section has a remove (×) control beside optional outline fields, including linked references/characters and chronology where applicable. Removing a populated field requires confirmation and deletes the field contents or its local links, not the chapter, manuscript, source record or character profile. Restore removed fields brings back the empty field. Field choices are per entry and saved in backups; outline imports skip removed fields on existing entries. Titles remain available for navigation.

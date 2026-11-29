@@ -48,7 +48,7 @@ const chapters=[
   "Open Chapter outlines and find Add to your manuscript at the top. Select Chapter, Preface, Introduction, Reflection, Conclusion or another section type, then choose top, bottom, or between entries. In between-chapters mode, scroll and tap + at the desired gap; Cancel exits without adding anything.",
   "Add an optional title, major event, setting, purpose and outcome.",
   "Choose which characters are present and which tracked facts are used in that chapter.",
-  "Use the chapter arrows to change the order. Its manuscript draft moves with it.",
+  "Use × beside an optional outline field to remove it from that entry. Filled fields require confirmation. Restore removed fields brings back empty fields. Use chapter arrows to change order; manuscript drafts stay attached.",
   "Choose Write chapter to begin the draft in the Writing tab."
  ],tips:["If your story has flashbacks, use the flashback checkbox so chronology checks understand that the jump may be intentional.","Chapter titles and outline notes are not included in manuscript word counts."]},
  {group:"Story planning",id:"writing",title:"Write your manuscript",subtitle:"A chapter-by-chapter editor with live word counts.",view:"writing",steps:[
