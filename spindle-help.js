@@ -45,7 +45,7 @@ const chapters=[
   "Keep established facts in the reference fields so you can consult them later."
  ],tips:["A worldbuilding entry is a reference note, not automatically a fact checked in every chapter.","Map Studio can illustrate an area, but maps and encyclopedia entries are saved as separate tools."]},
  {group:"Story planning",id:"chapters",title:"Plan chapters and scenes",subtitle:"Link your outlines to characters and the manuscript.",view:"chapters",steps:[
-  "Open Chapter outlines and tap Add chapter.",
+  "Open Chapter outlines and tap Add chapter. Choose the top, bottom, or between chapters. In between-chapters mode, scroll and tap + at the desired gap; Cancel exits without adding anything.",
   "Add an optional title, major event, setting, purpose and outcome.",
   "Choose which characters are present and which tracked facts are used in that chapter.",
   "Use the chapter arrows to change the order. Its manuscript draft moves with it.",

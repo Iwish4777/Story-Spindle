@@ -209,3 +209,8 @@ Chapter and passage navigation tiles wrap long titles within their own width. On
 ### Insert a passage at an exact location
 
 From Incorporate into manuscript, choose a destination chapter and select Choose exact location in chapter. Writing opens the chapter with a pending passage notice. Tap/click a single cursor location in ordinary manuscript text (a blank line is useful for a separate scene), then choose Insert passage here in the formatting toolbar. No selected text is replaced; positions within tables or footnote markers are excluded. The app uses its existing browser-based formatted editor, updates the manuscript and word counts, retains the bank draft and records the incorporation. Cancel placement to return to the bank. Navigation away cancels the pending placement. Browser support for rich-text editing can vary.
+
+
+### Chapter insertion
+
+In Chapter outlines, Add chapter offers Insert at top, Insert at bottom, or Choose between chapters (when two or more chapters exist). The last option displays + insertion controls in the gaps between adjacent chapters and a Cancel control. After inserting, the app exits placement mode and scrolls to the new chapter. Existing chapter IDs, manuscript drafts and links stay intact; display numbers follow the new order. Works for fiction and nonfiction.

@@ -473,3 +473,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .item-head strong{min-width:0;overflow-wrap:anywhere;white-space:normal}
 .item-head .inline-actions{flex-shrink:0}
 @media(max-width:720px){.writing-layout{grid-template-columns:minmax(0,1fr)}.chapter-index{align-items:stretch;min-width:0;max-width:100%;overflow-x:auto}.chapter-choice{flex:0 0 165px;width:165px;min-width:0;max-width:100%;white-space:normal;margin:0}.chapter-index>.btn{flex:0 0 auto;align-self:center}}
+
+/* Chapter outline insertion mode */
+.chapter-placement-banner{position:sticky;top:0;z-index:3;background:var(--surface,#fffdf7);border:1px solid var(--line,#d8c9b6);border-radius:10px;padding:12px;margin:0 0 15px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:12px;box-shadow:0 2px 6px #0001}.chapter-placement-banner>.btn{flex-shrink:0}.chapter-gap{display:flex;align-items:center;gap:10px;margin:4px 0 15px}.chapter-gap:before,.chapter-gap:after{content:'';height:1px;background:var(--line,#d8c9b6);flex:1;min-width:0}.chapter-gap-button{min-height:44px;white-space:normal;text-align:center;max-width:100%;font-size:12px}.chapter-gap-button span{font-size:18px;vertical-align:middle}
