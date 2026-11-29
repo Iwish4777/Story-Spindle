@@ -355,3 +355,8 @@ The app uses a stable-height, non-scrolling shell with a dedicated vertical work
 ### Collapsible manuscript formatting controls
 
 Use Hide formatting tools above the rich-text editor to collapse the toolbar, and Show formatting tools to expand it. The preference is saved locally and applies to Writing and Passage Bank. Toggling does not rebuild the editor or alter the manuscript. During manual passage placement the insert/cancel controls remain visible even when formatting is collapsed.
+
+
+### Published book preview
+
+In Writing, choose Preview book or Preview this section to open a read-only book-style reading view. Full book includes title, existing subtitle if available, ordered chapters and non-chapter sections, separate legacy matter, saved formatted references and end notes. Current section gives previous/next navigation. Use the section selector to jump through the manuscript. The preview preserves supported rich formatting, images, tables, captions and footnote text and excludes outline notes. Undrafted sections are marked. Close returns to the existing editor without changing it. This is an illustrative responsive reading layout, not exact print pagination, a typeset proof or a cover designer; Word and PDF exports are unchanged.
