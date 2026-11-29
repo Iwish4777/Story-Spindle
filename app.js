@@ -100,7 +100,7 @@ function newItem(path){
  case 'revelations':return {...core,title:'',characterId:'',learnedChapterId:'',notes:''};
  case 'customChecks':return {...core,phrase:'',replacement:'',enabled:true};
  case 'wordBank':return {...core,word:'',meaning:'',usage:''};
- case 'strings':return {...core,text:'',tags:'',notes:''};
+ case 'strings':return {...core,text:'',tags:'',notes:'',potentialLocations:''};
  default:if(path.startsWith('nonfiction.'))return SpindleNonfiction.blank(path,core.id);throw new Error('Unknown collection');
  }
 }

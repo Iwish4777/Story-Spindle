@@ -297,3 +297,8 @@ Export Word from Writing or Project & backup, or use Word Templates → Complete
 ### Transferring formatted writing to Word
 
 Use Writing → Export full book to Word or Export this chapter to Word for large documents and native footnotes, images, editable tables, lists, headings, page breaks and scientific text formatting. Both create editable .docx files locally. The standalone chapter export omits the title page and front/back matter. To insert a shorter passage into an existing Word document, select it and choose Copy formatted selection, or use Copy formatted chapter. The clipboard includes HTML and plain text; in Word use Keep Source Formatting (or Merge Formatting if you want the destination's paragraph style). Copied footnotes become numbered notes at the end, embedded images may not paste in every Word/browser combination, and complex formatting can be changed by Word. If automatic clipboard access is blocked, a selectable manual copy preview is offered. No server or paid API is needed. Word export is the preferred transfer path; check final pagination and formatting after opening.
+
+
+### Strings: potential locations
+
+Each String has an optional multiline Potential locations in the book field. Record possible chapters, scenes, sections or sidebars, including alternatives and placement notes. These are planning notes only; no manuscript text is inserted or moved. Existing Strings remain intact, and the field saves locally and is included in project backups for fiction and nonfiction.

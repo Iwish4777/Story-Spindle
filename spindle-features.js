@@ -20,6 +20,7 @@
       entry.text = String(entry.text || '');
       entry.tags = String(entry.tags || '');
       entry.notes = String(entry.notes || '');
+      entry.potentialLocations = String(entry.potentialLocations || '');
     }
     const ids = new Set(p.strings.map(s => s.id));
     p.stringLinks = p.stringLinks.filter(link => link && ids.has(link.a) && ids.has(link.b) && link.a !== link.b);
@@ -87,7 +88,8 @@
         ${p.strings.length?p.strings.map((s,i)=>`<div class="item-card">${itemHead(`String ${i+1}`,'strings',s.id,i+1)}
           <div class="stack">${itemField('Snippet / inspiration','strings',s.id,'text',s.text,'A line, an image, a question, or a moment…','textarea')}
           <div class="field-row">${itemField('Tags (comma-separated)','strings',s.id,'tags',s.tags,'e.g., grief, mountains, belonging')}
-          ${itemField('Why it resonates / possible direction','strings',s.id,'notes',s.notes,'What does it make you think of?','textarea')}</div></div></div>`).join(''):emptyState('Catch your first spark','Add a string whenever a small idea arrives. It does not need to make sense yet.')}
+          ${itemField('Why it resonates / possible direction','strings',s.id,'notes',s.notes,'What does it make you think of?','textarea')}</div>
+          ${itemField('Potential locations in the book','strings',s.id,'potentialLocations',s.potentialLocations,'e.g., Chapter 3 — uncertainty; Chapter 5 — letting go','textarea','List any possible chapters, scenes, sections or sidebars. One per line works well. These are possibilities, not assignments.')}</div></div>`).join(''):emptyState('Catch your first spark','Add a string whenever a small idea arrives. It does not need to make sense yet.')}
       </div>
       <h2 class="section-title">Find connections</h2>
       <div class="card stack">

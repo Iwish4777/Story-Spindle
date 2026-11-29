@@ -73,6 +73,7 @@ const chapters=[
  {group:"Creative tools",id:"strings",title:"Collect Strings of inspiration",subtitle:"Build a notebook of fragments and unexpected associations.",view:"strings",steps:[
   "Open Strings and save short snippets: a line of dialogue, image, sound, question or scene idea.",
   "Add tags and notes if they help you organize the idea.",
+  "Use Potential locations in the book to record one or more possible chapters, scenes, sections or sidebars. These notes are optional and do not insert the String into the manuscript.",
   "Review Possible pairings, which highlights matching tags and significant words.",
   "Try Unexpected pairing to compare unlinked fragments.",
   "Link any pair that feels meaningful and add your explanation."
