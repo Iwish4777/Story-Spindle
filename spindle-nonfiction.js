@@ -16,7 +16,7 @@ const SpindleNonfiction = (function nonfictionModule(){
   for(const key of ['brief','matter'])if(!n[key]||typeof n[key]!=='object'||Array.isArray(n[key]))n[key]={};
   return n;
  }
- function nav(original,p){if(p.bookType!=='nonfiction')return original;const common=['writing','goals','wordbank','strings','mood','templates','settings'];return [original[0],['brief','◇','Book plan'],['chapters','▤','Chapter outlines'],...original.filter(x=>x[0]==='writing'),['references','▥','References'],['research','⌕','Research notes'],['permissions','⚑','Permissions'],['matter','▧','Front & back matter'],['review','◎','Review'],...original.filter(x=>common.includes(x[0])&&x[0]!=='writing')];}
+ function nav(original,p){if(p.bookType!=='nonfiction')return original;const common=['writing','goals','wordbank','strings','mood','templates','settings'];return [original[0],['brief','◇','Book plan'],['chapters','▤','Chapter outlines'],...original.filter(x=>x[0]==='writing'),['passages','▤','Passage Bank'],['references','▥','References'],['research','⌕','Research notes'],['permissions','⚑','Permissions'],['matter','▧','Front & back matter'],['review','◎','Review'],...original.filter(x=>common.includes(x[0])&&x[0]!=='writing')];}
  function blank(path,id){return {id,...(path==='nonfiction.references'?{type:'book',status:'To read'}:path==='nonfiction.research'?{status:'Unverified'}:{})};}
  const card=(x)=>`<div class="card stack">${x}</div>`;
  function page(p,key,h){

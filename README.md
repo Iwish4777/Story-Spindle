@@ -192,3 +192,8 @@ Use Writing → Export full book to Word or Export this chapter to Word for larg
 ### Strings: potential locations
 
 Each String has an optional multiline Potential locations in the book field. Record possible chapters, scenes, sections or sidebars, including alternatives and placement notes. These are planning notes only; no manuscript text is inserted or moved. Existing Strings remain intact, and the field saves locally and is included in project backups for fiction and nonfiction.
+
+
+### Scene & Passage Bank
+
+Both workspaces include a dedicated bank for full formatted drafts that are not yet part of the manuscript. Fiction includes Rest & Reflection as a scene type for recovery, processing events and quiet character moments; nonfiction includes personal experiences, reflections, letters, journal entries and other passage types. Each draft has a title, type, status, tags, potential locations, planning notes and a rich-text editor with a word count. Develop into passage on a String copies the original idea and its notes into a new draft without deleting the String. Copy a draft to the start or end of a chosen chapter after confirmation; the original stays independent and past incorporations are listed. Unincorporated drafts are excluded from manuscript exports. Individual drafts can be exported as editable Word documents. The bank is included in local project backups.

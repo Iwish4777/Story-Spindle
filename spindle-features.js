@@ -89,7 +89,7 @@
           <div class="stack">${itemField('Snippet / inspiration','strings',s.id,'text',s.text,'A line, an image, a question, or a moment…','textarea')}
           <div class="field-row">${itemField('Tags (comma-separated)','strings',s.id,'tags',s.tags,'e.g., grief, mountains, belonging')}
           ${itemField('Why it resonates / possible direction','strings',s.id,'notes',s.notes,'What does it make you think of?','textarea')}</div>
-          ${itemField('Potential locations in the book','strings',s.id,'potentialLocations',s.potentialLocations,'e.g., Chapter 3 — uncertainty; Chapter 5 — letting go','textarea','List any possible chapters, scenes, sections or sidebars. One per line works well. These are possibilities, not assignments.')}</div></div>`).join(''):emptyState('Catch your first spark','Add a string whenever a small idea arrives. It does not need to make sense yet.')}
+          ${itemField('Potential locations in the book','strings',s.id,'potentialLocations',s.potentialLocations,'e.g., Chapter 3 — uncertainty; Chapter 5 — letting go','textarea','List any possible chapters, scenes, sections or sidebars. One per line works well. These are possibilities, not assignments.')}<div><button class="btn btn-secondary btn-small" data-action="passage-from-string" data-id="${esc(s.id)}">Develop into passage</button></div></div></div>`).join(''):emptyState('Catch your first spark','Add a string whenever a small idea arrives. It does not need to make sense yet.')}
       </div>
       <h2 class="section-title">Find connections</h2>
       <div class="card stack">
