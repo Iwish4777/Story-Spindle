@@ -27,7 +27,7 @@
   }
   const chars=[...(p.mainCharacters||[]),...(p.supportingCharacters||[])];
   chars.forEach((c,i)=>node('character',c.id,c.name||`Character ${i+1}`,(p.mainCharacters||[]).includes(c)?'main':'other',c.role||c.personality));
-  (p.chapters||[]).forEach((c,i)=>node('chapter',c.id,`Chapter ${i+1}: ${c.title||'Untitled'}`,'chapters',c.majorEvent||c.outcome||c.location));
+  (p.chapters||[]).forEach((c,i)=>node('chapter',c.id,SpindleSections.label(p,c,i),'chapters',c.majorEvent||c.outcome||c.location));
   (p.plot?.events||[]).forEach((c,i)=>node('plot',c.id,c.title||`Plot point ${i+1}`,'plot',c.details));
   (p.revelations||[]).forEach((c,i)=>node('revelation',c.id,c.title||`Discovery ${i+1}`,'continuity',c.notes));
   (p.world||[]).forEach((c,i)=>node('world',c.id,c.title||`World entry ${i+1}`,'world',c.description));

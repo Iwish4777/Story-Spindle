@@ -322,3 +322,8 @@ From Incorporate into manuscript, choose a destination chapter and select Choose
 ### Chapter insertion
 
 In Chapter outlines, Add chapter offers Insert at top, Insert at bottom, or Choose between chapters (when two or more chapters exist). The last option displays + insertion controls in the gaps between adjacent chapters and a Cancel control. After inserting, the app exits placement mode and scrolls to the new chapter. Existing chapter IDs, manuscript drafts and links stay intact; display numbers follow the new order. Works for fiction and nonfiction.
+
+
+### Ordered non-chapter manuscript sections
+
+Add chapter / section in Chapter outlines now offers numbered chapters plus preface, introduction, foreword, prologue, reflection, interlude, part introduction, conclusion, epilogue, afterword, acknowledgments, appendix, glossary, author note, dedication and other sections. Choose top, bottom or a gap between entries. Only chapters receive chapter numbers. Every inserted section has its own outline and rich-text draft and can receive passages. Full Word, print/PDF and plain-text exports follow the ordered manuscript. Existing separate front/back matter remains supported; adding a matching section offers to move its text into the new location. Existing chapter IDs and links are retained. The legacy front/back matter fields remain available for sections not moved into the ordered manuscript.

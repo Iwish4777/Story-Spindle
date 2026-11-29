@@ -48,14 +48,14 @@ const SpindleOutline = (function moduleFn(){
   }
   return {raw,fields:out,chapters:parsed.chapters,unassigned:unassigned.join('\n').trim()};
  }
- function get(p,k){if(k==='title')return /^(?:untitled(?: novel| book| nonfiction)?|new book)$/i.test(p.title||'')?'':p.title;if(k==='summary')return p.plot?.summary;if(k.startsWith('matter.'))return p.nonfiction?.matter?.[k.slice(7)];return p.nonfiction?.brief?.[k];}
- function put(p,k,v){if(k==='title'){p.title=v;return;}if(k==='summary'){p.plot.summary=v;return;}const n=SpindleNonfiction.ensure(p);if(k.startsWith('matter.'))n.matter[k.slice(7)]=v;else n.brief[k]=v;}
+ function get(p,k){if(k==='title')return /^(?:untitled(?: novel| book| nonfiction)?|new book)$/i.test(p.title||'')?'':p.title;if(k==='summary')return p.plot?.summary;if(k.startsWith('matter.'))return SpindleSections.existingMatter(p,k.slice(7))?.manuscript||p.nonfiction?.matter?.[k.slice(7)];return p.nonfiction?.brief?.[k];}
+ function put(p,k,v){if(k==='title'){p.title=v;return;}if(k==='summary'){p.plot.summary=v;return;}const n=SpindleNonfiction.ensure(p);if(k.startsWith('matter.')){const c=SpindleSections.existingMatter(p,k.slice(7));if(c&&!c.richHtml)c.manuscript=v;else n.matter[k.slice(7)]=v;}else n.brief[k]=v;}
  function plan(p,result,includePlan=true,includeChapters=true){
   const fieldOps=includePlan?Object.entries(result.fields).map(([key,value])=>({key,value,status:!String(get(p,key)||'').trim()?'fill':norm(get(p,key))===norm(value)?'same':'keep'})):[];
   const seen=new Set(),chapterOps=[];
   for(const row of includeChapters?result.chapters:[]){
    const k=norm(row.title)+'|'+norm(row.part);if(seen.has(k)){chapterOps.push({row,status:'duplicate'});continue;}seen.add(k);
-   const matches=p.chapters.filter(c=>norm(c.title)===norm(row.title));
+   const matches=p.chapters.filter(c=>SpindleSections.isChapter(c)&&norm(c.title)===norm(row.title));
    const exact=matches.filter(c=>norm(c.part)===norm(row.part));
    const possible=exact.length?exact:matches.filter(c=>!c.part||!row.part);
    if(possible.length>1){chapterOps.push({row,status:'ambiguous'});continue;}

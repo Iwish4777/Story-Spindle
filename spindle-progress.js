@@ -186,7 +186,7 @@
       <div class="grid three">
         <div class="card metric"><span class="metric-icon">✦</span><span class="number">${(today.wordsAdded||0).toLocaleString()}</span><small>Words added today</small></div>
         <div class="card metric"><span class="metric-icon">◷</span><span class="number" data-live-today-minutes>${Math.floor((today.writingMs||0)/60000)}</span><small>Tracked minutes today</small></div>
-        <div class="card metric"><span class="metric-icon">▤</span><span class="number">${started} / ${p.chapters.length}</span><small>Chapters with a draft started</small></div>
+        <div class="card metric"><span class="metric-icon">▤</span><span class="number">${started} / ${p.chapters.length}</span><small>Manuscript sections with a draft started</small></div>
         <div class="card metric"><span class="metric-icon">✿</span><span class="number">${streak(p)}</span><small>Consecutive writing days</small></div>
         <div class="card metric"><span class="metric-icon">☼</span><span class="number">${weeklyDays} / 7</span><small>Days active in the last week</small></div>
         <div class="card metric"><span class="metric-icon">✧</span><span class="number">${weeklyWords.toLocaleString()}</span><small>Words added in the last 7 days</small></div>

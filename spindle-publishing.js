@@ -57,7 +57,7 @@ const SpindlePublishing = (function publishingModule(){
  }
  function field(instruction,placeholder){return `<w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> ${x(instruction)} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>${x(placeholder)}</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>`;}
  function build(p,config={}){
-  const style=styles[config.style]?config.style:'book',page=pages[config.page]||config.page==='chapter-draft'?config.page:'title',isAPA=style.startsWith('apa'),isMLA=style==='mla',isChicago=style.startsWith('chicago'),academic=style!=='book',author=config.author||'[Author name]',subtitle=config.subtitle||'',title=p.title||'[Book title]',matter=p.nonfiction?.matter||{};
+  const style=styles[config.style]?config.style:'book',page=pages[config.page]||config.page==='chapter-draft'?config.page:'title',isAPA=style.startsWith('apa'),isMLA=style==='mla',isChicago=style.startsWith('chicago'),academic=style!=='book',author=config.author||'[Author name]',subtitle=config.subtitle||'',title=p.title||'[Book title]',matter=SpindleSections.legacyMatter(p);
   const scientific=scienceStyles.has(style),numbered=['vancouver','ama','csecs','csecn','acs','ieee'].includes(style);
   const refName=scientific?'References':isMLA?'Works Cited':style==='chicago'?'Bibliography':isAPA||style==='chicagoad'?'References':'Bibliography';
   const line=academic?480:360;
@@ -90,7 +90,7 @@ const SpindlePublishing = (function publishingModule(){
    if(matter.preface)content+=section('Preface',matter.preface,true);
    if(matter.introduction)content+=section('Introduction',matter.introduction,true);
    const ch=p.chapters||[];
-   if(ch.length){for(const [i,c] of ch.entries())content+=section(`Chapter ${i+1}${c.title?': '+c.title:''}`,c.manuscript,!(isMLA&&i===0&&!matter.preface&&!matter.introduction),c);}else content+=section('Chapter 1: [Title]','',!isMLA);
+   if(ch.length){for(const [i,c] of ch.entries())content+=section(SpindleSections.label(p,c,i),c.manuscript,!(isMLA&&i===0&&!matter.preface&&!matter.introduction),c);}else content+=section('Chapter 1: [Title]','',!isMLA);
    if(matter.acknowledgments)content+=section('Acknowledgments',matter.acknowledgments,true);
    if(matter.appendix)content+=section('Appendix',matter.appendix,true);
    if(matter.glossary)content+=section('Glossary / index notes',matter.glossary,true);
