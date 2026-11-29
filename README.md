@@ -252,3 +252,8 @@ Use Hide formatting tools above the rich-text editor to collapse the toolbar, an
 ### Published book preview
 
 In Writing, choose Preview book or Preview this section to open a read-only book-style reading view. Full book includes title, existing subtitle if available, ordered chapters and non-chapter sections, separate legacy matter, saved formatted references and end notes. Current section gives previous/next navigation. Use the section selector to jump through the manuscript. The preview preserves supported rich formatting, images, tables, captions and footnote text and excludes outline notes. Undrafted sections are marked. Close returns to the existing editor without changing it. This is an illustrative responsive reading layout, not exact print pagination, a typeset proof or a cover designer; Word and PDF exports are unchanged.
+
+
+### Insert local files
+
+In Writing or the Scene & Passage Bank, place a single cursor in the draft and choose **＋ File** in the formatting tools. Select a local `.docx`, `.txt`, `.md`, `.markdown`, `.csv`, PNG or JPEG file. Word and text documents are imported as editable plain text, not embedded attachments; Word formatting, tables as tables, embedded images and footnotes are not preserved. PNG and JPEG files appear inline. Import occurs on the device with the existing local autosave and backup system; no file is uploaded. Supported limits: 10 MB Word archive (4 MB document XML), 512 KB text file, 200,000 imported text characters, 1.5 MB image. PDF and legacy `.doc` are unsupported. If Word decompression is unavailable in your browser, save the source as UTF-8 text and import that instead. Back up regularly and watch for storage-full warnings.
