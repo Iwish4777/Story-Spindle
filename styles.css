@@ -485,3 +485,23 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 
 /* In-app update notices, outside the manuscript editor. */
 .update-banner[hidden]{display:none!important}.update-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#eee4d3;color:#624024;border-bottom:1px solid var(--line,#d8c9b6);font-size:13px}.update-banner .btn{white-space:normal}.update-panel #update-panel-status{font-size:13px;overflow-wrap:anywhere}.update-panel .inline-actions{flex-wrap:wrap}
+
+/* Professional fixed navigation dock, with native momentum scrolling and compact mode. */
+:root{--dock-reserved-height:calc(110px + env(safe-area-inset-bottom,0px))}
+.app-shell{padding-bottom:var(--dock-reserved-height)}
+.bottom-tabs{position:fixed;inset:auto 0 0;display:flex;flex-direction:column;align-items:stretch;min-height:0;max-width:100%;box-sizing:border-box;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:#382b25;color:#f2e9db;border-top:1px solid #a38b70;box-shadow:0 -3px 15px #30201826;z-index:70}
+.dock-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 12px;min-height:38px;border-bottom:1px solid #ffffff19}
+.dock-current{display:flex;align-items:baseline;gap:9px;min-width:0;overflow:hidden}.dock-kicker{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#d2bfa7;flex:none}.dock-current strong{font-size:12px;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:650}
+.dock-actions{display:flex;align-items:center;gap:4px;flex:none}
+.dock-control{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:38px;min-height:36px;padding:4px 8px;background:transparent;color:#f2e9db;border:1px solid transparent;border-radius:7px;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.dock-control svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.dock-control:hover,.dock-control:focus-visible{background:#ffffff12;border-color:#ffffff27}.dock-control:disabled{opacity:.28}.dock-control[hidden],.dock-tab-row[hidden]{display:none!important}.dock-toggle{border-color:#a38b7055;margin-left:3px}.dock-collapsed .dock-toggle svg{transform:rotate(180deg)}.dock-collapsed .dock-controls{border-bottom:0}
+.dock-tab-row{display:flex;align-items:stretch;min-width:0;min-height:0;padding:4px 5px 3px;gap:4px}
+.bottom-home{background:transparent;border-right:1px solid #ffffff24;padding-right:4px;flex:none}
+.bottom-scroll{display:flex;align-items:stretch;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;gap:3px;padding:0 5px 4px;scroll-snap-type:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#ab967d #47362e}
+.bottom-scroll::-webkit-scrollbar{height:4px}.bottom-scroll::-webkit-scrollbar-thumb{background:#ab967d;border-radius:6px}.bottom-scroll::-webkit-scrollbar-track{background:#47362e;border-radius:6px}
+.bottom-tabs .nav-btn{position:relative;min-height:58px;min-width:88px;max-width:116px;padding:6px 9px;gap:4px;border-radius:8px;color:#eadfce;background:transparent;scroll-snap-align:none;white-space:normal;line-height:1.16;font-size:11px;font-weight:550;flex:0 0 auto}
+.bottom-tabs .nav-btn .nav-icon{display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1}.bottom-tabs .nav-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.bottom-tabs .nav-btn .nav-label{white-space:normal;overflow-wrap:anywhere}
+.bottom-tabs .nav-btn.active{background:#e4d2b6;color:#39291f;box-shadow:none;font-weight:700}.bottom-tabs .nav-btn:hover:not(.active){background:#ffffff12;color:#fff8ed}.bottom-home .nav-btn{min-width:78px;border-radius:8px}
+.modal-layer{z-index:100}.toast{z-index:105;bottom:calc(var(--dock-reserved-height) + 12px)}
+@media(max-width:720px){.dock-controls{padding:2px 8px;gap:4px}.dock-kicker{display:none}.dock-control{min-height:40px;min-width:38px}.dock-tab-row{padding:3px 4px 2px;gap:2px}.bottom-tabs .nav-btn{min-width:77px;max-width:100px;min-height:58px;font-size:10px}.bottom-home .nav-btn{min-width:70px}.bottom-scroll{padding-right:3px;padding-left:3px}.dock-current strong{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.bottom-tabs *{scroll-behavior:auto!important}}

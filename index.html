@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5eee2">
   <meta name="application-name" content="Story Spindle">
   <meta name="apple-mobile-web-app-title" content="Story Spindle">
@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/spindle-mark.PNG?v=20261122-custom">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261122-custom">
   <link rel="manifest" href="manifest.webmanifest?v=20261122-custom">
-  <link rel="stylesheet" href="styles.css?v=20261129-update-controls">
+  <link rel="stylesheet" href="styles.css?v=20261129-navigation-dock">
 </head>
 <body>
   <div class="app-shell" id="app">
@@ -25,7 +25,10 @@
       <main id="main-content" tabindex="-1"></main>
       <footer class="footer">Story Spindle · No AI or account required. Your stories save in this browser; back them up regularly. <button class="footer-help-link" type="button" data-action="help-open">User Guide</button></footer>
     </div>
-    <nav class="bottom-tabs" aria-label="Story navigation"><div id="bottom-nav-overview" class="bottom-home"></div><div id="sidebar-nav" class="bottom-scroll" role="group" aria-label="Creative sections — scroll sideways for more"></div></nav>
+    <nav class="bottom-tabs" id="navigation-dock" aria-label="Story navigation">
+      <div class="dock-controls"><span class="dock-current"><span class="dock-kicker">Workspace</span><strong id="dock-current-label">Overview</strong></span><div class="dock-actions"><button class="dock-control" type="button" data-action="dock-scroll" data-dir="-1" aria-label="Scroll navigation left" title="Scroll left" id="dock-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="dock-control" type="button" data-action="dock-scroll" data-dir="1" aria-label="Scroll navigation right" title="Scroll right" id="dock-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="dock-control dock-toggle" type="button" data-action="dock-toggle" id="dock-toggle" aria-expanded="true" aria-controls="dock-tab-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span id="dock-toggle-label">Minimize</span></button></div></div>
+      <div class="dock-tab-row" id="dock-tab-row"><div id="bottom-nav-overview" class="bottom-home"></div><div id="sidebar-nav" class="bottom-scroll" role="group" aria-label="Creative sections — swipe or use navigation arrows"></div></div>
+    </nav>
   </div>
   <div id="modal-layer"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -36,13 +39,13 @@
   <script src="spindle-trees.js?v=20261129-ordered-sections" defer></script>
   <script src="spindle-mood.js?v=20261122-visual" defer></script>
   <script src="spindle-maps.js?v=20261122-map-points" defer></script>
-  <script src="spindle-help.js?v=20261129-update-controls" defer></script>
+  <script src="spindle-help.js?v=20261129-navigation-dock" defer></script>
   <script src="spindle-nonfiction.js?v=20261129-outline-fields" defer></script>
   <script src="spindle-rich.js?v=20261129-ordered-sections" defer></script>
   <script src="spindle-publishing.js?v=20261129-ordered-sections" defer></script>
   <script src="spindle-passages.js?v=20261129-ordered-sections" defer></script>
   <script src="spindle-outline.js?v=20261129-outline-fields" defer></script>
   <script src="spindle-updates.js?v=20261129" defer></script>
-  <script src="app.js?v=20261129-update-controls" defer></script>
+  <script src="app.js?v=20261129-navigation-dock" defer></script>
 </body>
 </html>

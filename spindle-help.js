@@ -52,7 +52,7 @@ const chapters=[
   "Choose Write chapter to begin the draft in the Writing tab."
  ],tips:["If your story has flashbacks, use the flashback checkbox so chronology checks understand that the jump may be intentional.","Chapter titles and outline notes are not included in manuscript word counts."]},
  {group:"Story planning",id:"writing",title:"Write your manuscript",subtitle:"A chapter-by-chapter editor with live word counts.",view:"writing",steps:[
-  "Open Writing. If you haven't planned a chapter yet, use Create first chapter.",
+  "Open Writing. If you haven't planned a chapter yet, use Create first chapter. Swipe the fixed bottom navigation sideways or use its arrow buttons. Minimize gives you more writing space; Expand restores the tabs.",
   "Choose a chapter from the chapter list and start typing in its editor.",
   "Watch the live chapter and manuscript totals. Titles and outline notes are excluded.",
   "Use the optional timer if you want to track a writing session.",
