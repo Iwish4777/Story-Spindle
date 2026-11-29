@@ -242,3 +242,8 @@ The bottom navigation remains fixed while the workspace scrolls. Swipe horizonta
 ### Stationary navigation layout
 
 The app uses a stable-height, non-scrolling shell with a dedicated vertical workspace scroller above the bottom dock. The dock is its own grid row rather than a fixed overlay on a scrolling document; scrolling or overscrolling the manuscript does not intentionally change its position. Navigation and outline scroll restoration now target the workspace, while horizontal tab scrolling and minimize/expand remain unchanged. The on-screen keyboard, zoom, orientation changes, and OS viewport behavior can still affect what is visible. Print/PDF retains a separate printable layout. No project data or storage schema changes.
+
+
+### Collapsible manuscript formatting controls
+
+Use Hide formatting tools above the rich-text editor to collapse the toolbar, and Show formatting tools to expand it. The preference is saved locally and applies to Writing and Passage Bank. Toggling does not rebuild the editor or alter the manuscript. During manual passage placement the insert/cancel controls remain visible even when formatting is collapsed.
