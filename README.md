@@ -219,3 +219,6 @@ In Chapter outlines, Add chapter offers Insert at top, Insert at bottom, or Choo
 ### Ordered non-chapter manuscript sections
 
 Add chapter / section in Chapter outlines now offers numbered chapters plus preface, introduction, foreword, prologue, reflection, interlude, part introduction, conclusion, epilogue, afterword, acknowledgments, appendix, glossary, author note, dedication and other sections. Choose top, bottom or a gap between entries. Only chapters receive chapter numbers. Every inserted section has its own outline and rich-text draft and can receive passages. Full Word, print/PDF and plain-text exports follow the ordered manuscript. Existing separate front/back matter remains supported; adding a matching section offers to move its text into the new location. Existing chapter IDs and links are retained. The legacy front/back matter fields remain available for sections not moved into the ordered manuscript.
+
+
+The Add to your manuscript panel is now directly visible at the top of Chapter outlines in both project types. Select a section type from the dropdown (or the Preface, Introduction, Reflection, Conclusion shortcuts), then choose its placement. The Writing editor uses the same ordered section list.

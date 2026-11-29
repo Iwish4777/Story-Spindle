@@ -20,11 +20,11 @@ const SpindleNonfiction = (function nonfictionModule(){
  function blank(path,id){return {id,...(path==='nonfiction.references'?{type:'book',status:'To read'}:path==='nonfiction.research'?{status:'Unverified'}:{})};}
  const card=(x)=>`<div class="card stack">${x}</div>`;
  function page(p,key,h){
-  const n=ensure(p),{esc,heading,field,itemField,itemSelect,itemHead,addButton,emptyState,options,countWords,hero,chapterPlacementBanner,chapterGap}=h;
+  const n=ensure(p),{esc,heading,field,itemField,itemSelect,itemHead,addButton,emptyState,options,countWords,hero,chapterPlacementBanner,chapterGap,chapterAddControls}=h;
   const section=(title,desc,body,actions='')=>`<section class="page">${heading('Nonfiction studio',title,desc,actions)}${body}</section>`;
   const ff=(arr,path,obj)=>arr.map(([k,l])=>field(l,path+'.'+k,obj[k]||'','','textarea')).join('');
   const ii=(arr,path,obj)=>arr.map(([k,l])=>itemField(l,path,obj.id,k,obj[k]||'','',/importedOutline|authors|editors|translators|content|notes|details|interpretation|next|limits|majorEvent|theme|outcome|opening|reflection|sections|evidence|researchGaps|closing|extra/.test(k)?'textarea':'text')).join('');
-  const collection=(path,items,label,body)=>card(`<div class="card-top"><div><h3>${esc(label)}</h3></div>${addButton(path,path==='chapters'?'Add chapter / section':'Add '+label.toLowerCase().replace(/s$/,''))}</div>${path==='chapters'?chapterPlacementBanner(p):''}${items.length?items.map((x,i)=>`${path==='chapters'?chapterGap(p,i):''}<div class="item-card">${itemHead(path==='chapters'?SpindleSections.label(p,x,i):x.title||label+' '+(i+1),path,x.id,i+1)}<div class="stack">${body(x)}</div></div>`).join(''):emptyState('Nothing added yet','Create an entry whenever you are ready.')}`);
+  const collection=(path,items,label,body)=>card(`<div class="card-top"><div><h3>${esc(label)}</h3></div>${path==='chapters'?'':addButton(path,'Add '+label.toLowerCase().replace(/s$/,''))}</div>${path==='chapters'?chapterAddControls(p)+chapterPlacementBanner(p):''}${items.length?items.map((x,i)=>`${path==='chapters'?chapterGap(p,i):''}<div class="item-card">${itemHead(path==='chapters'?SpindleSections.label(p,x,i):x.title||label+' '+(i+1),path,x.id,i+1)}<div class="stack">${body(x)}</div></div>`).join(''):emptyState('Nothing added yet','Create an entry whenever you are ready.')}`);
   const chapterPairs=[['','Not assigned'],...p.chapters.map((c,i)=>[c.id,SpindleSections.label(p,c,i)])];
   const refPairs=[['','Not assigned'],...n.references.map(r=>[r.id,r.title||'Untitled source'])];
   if(key==='dashboard'){
