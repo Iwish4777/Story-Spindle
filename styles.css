@@ -482,3 +482,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 
 /* Per-chapter optional outline fields */
 .outline-optional-field{position:relative;min-width:0}.outline-optional-field>.field>label:first-child,.outline-optional-field>.field>span:first-child{display:block;padding-right:40px;min-height:30px}.outline-field-delete{position:absolute;right:0;top:0;z-index:1;border:1px solid var(--line,#d8c9b6);border-radius:8px;background:transparent;color:#80594d;min-width:36px;min-height:30px;font-size:20px;line-height:1;cursor:pointer}.outline-field-delete:hover,.outline-field-delete:focus-visible{background:#f1e3dc}.outline-restore{border-top:1px solid var(--line,#d8c9b6);padding-top:8px;font-size:12px}.outline-restore summary{cursor:pointer;color:var(--muted);padding:6px 0}.outline-restore .inline-actions{margin-top:6px;flex-wrap:wrap}
+
+/* In-app update notices, outside the manuscript editor. */
+.update-banner[hidden]{display:none!important}.update-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#eee4d3;color:#624024;border-bottom:1px solid var(--line,#d8c9b6);font-size:13px}.update-banner .btn{white-space:normal}.update-panel #update-panel-status{font-size:13px;overflow-wrap:anywhere}.update-panel .inline-actions{flex-wrap:wrap}

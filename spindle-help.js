@@ -56,7 +56,7 @@ const chapters=[
   "Choose a chapter from the chapter list and start typing in its editor.",
   "Watch the live chapter and manuscript totals. Titles and outline notes are excluded.",
   "Use the optional timer if you want to track a writing session.",
-  "Open Project & backup to export your whole manuscript as a plain-text file."
+  "Open Project & backup to export your whole manuscript as a plain-text file or use App updates to check and reload the latest published version without clearing storage."
  ],tips:["Your writing autosaves to this browser, not GitHub or a cloud writing account.","Keep downloadable JSON backups too: the plain-text manuscript export does not preserve all the planning details."]},
  {group:"Story planning",id:"continuity",title:"Run continuity checks",subtitle:"Helpful signals, not creative verdicts.",view:"continuity",steps:[
   "Open Continuity checks.",
