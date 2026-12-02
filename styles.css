@@ -566,3 +566,5 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .source-profile dt{font-weight:600}.source-profile dd{margin:0;overflow-wrap:anywhere}
 .destination-head .btn{white-space:normal}
 @media(max-width:720px){.format-tab-list button{padding:7px 9px}.format-tab-panel button{min-height:36px}.destination-head strong{flex:1 0 100%}}
+
+#source-visual{margin:10px 0;padding:8px;border:1px solid #d9c5a9;border-radius:8px;background:#f3ebdf;max-height:440px;overflow:auto}#source-visual[hidden]{display:none!important}#source-visual canvas{display:block;max-width:100%;height:auto;margin:auto;background:white;box-shadow:0 2px 8px #38271922}
