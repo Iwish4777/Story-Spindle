@@ -95,9 +95,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .hero {
   min-height: 0;
   display: block;
-  margin-bottom: 0;
+  margin-bottom: 14px;
   border: 1px solid #d9c5a9;
-  border-radius: 16px 16px 5px 5px;
+  border-radius: 16px;
   background: #f9efdd;
   box-shadow: 0 10px 30px rgba(67,43,24,.10);
   overflow: hidden;
@@ -117,11 +117,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   padding: 19px 28px 22px;
   margin-bottom: 30px;
   border: 1px solid #d9c5a9;
-  border-top: 0;
   background:
     linear-gradient(90deg, rgba(181,137,87,.12),transparent 27%,transparent 77%,rgba(181,137,87,.08)),
     #fff9ed;
-  border-radius: 0 0 16px 16px;
+  border-radius: 16px;
   box-shadow: 0 8px 20px rgba(67,43,24,.05);
 }
 .story-ribbon:before {
@@ -140,7 +139,16 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   font-weight: 750;
 }
 .story-ribbon h1 { font: 400 clamp(24px,3vw,34px)/1.16 Georgia,'Times New Roman',serif; margin: 5px 0 6px; color: #543923; letter-spacing: -.025em; }
-.story-ribbon p { margin: 0; font-size: 13px; color: #78634b; }
+.hero .brand-tagline {
+  margin: 0;
+  padding: 10px 16px 12px;
+  border-top: 1px solid #d9c5a9;
+  background: #f3e5cf;
+  color: #6f5135;
+  font: italic 400 clamp(13px,1.6vw,16px)/1.5 Georgia,'Times New Roman',serif;
+  text-align: center;
+}
+.story-ribbon h1 { margin-bottom: 0; }
 .eyebrow { color: #997147; letter-spacing: .16em; }
 .page-heading { margin-bottom: 22px; }
 .page-heading h1,.page-heading h2 { color: #503726; }
@@ -203,8 +211,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   .sidebar nav { padding: 3px 0; }
   .nav-btn { color: #ebddc8; }
   .nav-btn:hover { color: #fff; }
-  .hero { border-radius: 11px 11px 4px 4px; }
-  .story-ribbon { padding: 16px 17px 18px; margin-bottom: 25px; }
+  .hero { border-radius: 11px; margin-bottom: 12px; }
+  .hero .brand-tagline { padding: 8px 12px 10px; }
+  .story-ribbon { border-radius: 11px; padding: 16px 17px 18px; margin-bottom: 25px; }
   .story-ribbon:before { left: 17px; right: 17px; }
   .story-ribbon h1 { font-size: 25px; }
   .topbar { background: #fffaf0; }

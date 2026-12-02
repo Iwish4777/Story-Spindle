@@ -144,7 +144,7 @@ function renderNav(){const nav=SpindleNonfiction.nav(NAV,project());
  applyDockState();
 }
 function renderSwitcher(){document.getElementById('project-select').innerHTML=options(store.projects.map(p=>[p.id,(p.title || 'Untitled book')+' · '+(p.bookType==='nonfiction'?'Nonfiction':'Fiction')]),project().id);}
-function hero(){return `<div class="hero"><img src="assets/story-spindle-banner.jpg" alt="Story Spindle — Weave the threads of your story. A vintage spinning wheel beside antique lettering on parchment." loading="eager" decoding="async"></div><div class="story-ribbon"><div class="ribbon-eyebrow">YOUR CURRENT MANUSCRIPT</div><h1>${esc(project().title)}</h1><p>Gather the threads. Shape the world. Tell your story.</p></div>`;}
+function hero(){return `<div class="hero"><img src="assets/story-spindle-banner.jpg" alt="Story Spindle — Weave the threads of your story. A vintage spinning wheel beside antique lettering on parchment." loading="eager" decoding="async"><p class="brand-tagline">Gather the threads. Shape the world. Tell your story.</p></div><div class="story-ribbon"><div class="ribbon-eyebrow">YOUR CURRENT MANUSCRIPT</div><h1>${esc(project().title)}</h1></div>`;}
 function dashboard(p){
  const totalWords=p.chapters.reduce((sum,c)=>sum+countWords(c.manuscript),0);
  const today=p.writingActivity?.[SpindleProgress.dayKey()]||{};
