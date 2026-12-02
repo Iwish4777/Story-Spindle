@@ -554,3 +554,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .destination-manuscript p:not([data-kind]),.destination-manuscript>div:not([data-kind]){margin:0 0 var(--dest-after);text-indent:var(--dest-first)}
 .destination-manuscript h1,.destination-manuscript h2,.destination-manuscript h3,.destination-manuscript h4,.destination-manuscript h5,.destination-manuscript h6,.destination-manuscript blockquote,.destination-manuscript li,.destination-manuscript td,.destination-manuscript th{text-indent:0}
 @media(max-width:720px){.rich-manuscript.destination-manuscript{padding:clamp(12px,5vw,var(--dest-margin));min-height:420px}.rich-format-field{flex:1 1 110px}}
+
+/* Compact, keyboard-operable formatting tabs and optional document tools. */
+.formatting-dock .research-toolbar{display:block}
+.format-tab-list{display:flex;gap:3px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid #d9c5a9;padding:0 0 4px;margin-bottom:6px}
+.format-tab-list button{flex:0 0 auto;background:transparent;border:1px solid transparent;border-radius:6px;padding:7px 10px;font-weight:650;color:#674d36;font-size:12px;white-space:nowrap}
+.format-tab-list button[aria-selected="true"]{background:#ecdfca;border-color:#c9ac85;color:#432c1e}
+.format-tab-panel{display:flex;align-items:end;flex-wrap:wrap;gap:5px}
+.format-tab-panel[hidden],#destination-body[hidden]{display:none!important}
+.source-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 8px;font-size:12px}
+.source-profile dt{font-weight:600}.source-profile dd{margin:0;overflow-wrap:anywhere}
+.destination-head .btn{white-space:normal}
+@media(max-width:720px){.format-tab-list button{padding:7px 9px}.format-tab-panel button{min-height:36px}.destination-head strong{flex:1 0 100%}}
