@@ -568,3 +568,21 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 @media(max-width:720px){.format-tab-list button{padding:7px 9px}.format-tab-panel button{min-height:36px}.destination-head strong{flex:1 0 100%}}
 
 #source-visual{margin:10px 0;padding:8px;border:1px solid #d9c5a9;border-radius:8px;background:#f3ebdf;max-height:440px;overflow:auto}#source-visual[hidden]{display:none!important}#source-visual canvas{display:block;max-width:100%;height:auto;margin:auto;background:white;box-shadow:0 2px 8px #38271922}
+
+/* Research workspace: compact disclosures and responsive file previews. */
+.research-object{border:1px solid var(--line,#d8c9b6);border-radius:9px;margin:8px 0;background:var(--surface,#fffdf8)}
+.research-object>summary{cursor:pointer;padding:12px;overflow-wrap:anywhere}
+.research-object>summary span{display:inline-flex;vertical-align:middle;flex-direction:column;gap:3px;max-width:92%}
+.research-object>summary small{font-size:11px;color:var(--muted,#766b60)}
+.research-object-body{padding:0 12px 12px;display:grid;gap:10px;min-width:0}
+.research-tool-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:10px 0}
+.research-tool-list>div{padding:10px;border:1px solid var(--line,#d8c9b6);border-radius:8px}
+.research-chapters{display:grid;gap:6px;padding:8px 0}
+.research-chapters label{display:flex;align-items:baseline;gap:7px;font-size:13px}
+.research-table-scroll{overflow:auto;max-height:280px;margin:8px 0}
+.research-table{border-collapse:collapse;font-size:12px;min-width:100%}
+.research-table th,.research-table td{padding:6px;border:1px solid var(--line,#d8c9b6);text-align:left;white-space:normal;min-width:65px}
+.research-table th{background:#eee3d2}
+.research-image{display:block;max-width:100%;max-height:280px;object-fit:contain;margin:8px auto}
+.research-text-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;padding:8px;background:#f3ebdf;border-radius:6px;font-size:12px}
+.research-linked-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:8px 0;border-top:1px solid var(--line,#d8c9b6)}
